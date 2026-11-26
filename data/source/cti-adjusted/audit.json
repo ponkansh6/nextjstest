@@ -1,15 +1,15 @@
 {
-  "revision": "2026-11-08",
-  "retrievedAt": "2026-11-08T15:26:51.996Z",
+  "revision": "2026-11-26",
+  "retrievedAt": "2026-11-26T22:14:19.300Z",
   "sources": {
     "B": {
-      "catalogResourceId": "000010962956",
+      "catalogResourceId": "000011030138",
       "legacyStatInfId": "000040499069",
       "logicalSourceStatInfId": "000040499069",
       "downloadUrlHash": "ffeb37eb3693fbe998a4ade14b59b6d76380c87ac51b66d6b2bb7a794a7b8d6d",
       "sourceFormat": "xlsx",
-      "sourceSha256": "7df9ce47c4b7545bd7366f0e6e2527509adfbe4ff381cc8e6d0ef50c63a44f67",
-      "artifactSha256": "b68cbb33f10c594c47f76db6d0285ff3b81e136a23309f4f49f597b280596de9",
+      "sourceSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233",
+      "artifactSha256": "55a150042766b4d3eecc75e5396f6561a90dceff3175654dde1215491ec1528b",
       "rawRange": {
         "startYear": 2002,
         "endYear": 2025
@@ -18,13 +18,13 @@
       "missingValues": 0
     },
     "A": {
-      "catalogResourceId": "000010962974",
+      "catalogResourceId": "000011030156",
       "legacyStatInfId": "000040499087",
       "logicalSourceStatInfId": "000040499087",
       "downloadUrlHash": "a6f3b269245a45ae8dbe3677a985cd49ca44c52b45644aad80252443d06ad2ef",
       "sourceFormat": "xlsx",
-      "sourceSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
-      "artifactSha256": "0174f0a6085c994fd962dd8927da444390f020d5d7f1c64e86ac3e4b25696b5c",
+      "sourceSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243",
+      "artifactSha256": "e801206155bcf68c11c8fc8d71a7a327b9413097daf572d1e4794c9d5c67db8c",
       "rawRange": {
         "startYear": 2017,
         "endYear": 2025
@@ -45,21 +45,21 @@
       "missingValues": 0
     },
     "quarterlyNominal": {
-      "catalogResourceId": "000010962974",
+      "catalogResourceId": "000011030156",
       "legacyStatInfId": "000040499087",
       "logicalSourceStatInfId": "000040499087",
       "downloadUrlHash": "a6f3b269245a45ae8dbe3677a985cd49ca44c52b45644aad80252443d06ad2ef",
       "sourceFormat": "xlsx",
       "sourceSheet": "総・四(原)",
-      "sourceSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
-      "artifactSha256": "e32f7e3627718874cd85cae386216b370563b6ef7dba3ff686a5b456cba4dd78",
-      "metadataSha256": "2f0e860162ee138d33e289023f4002a97322ccaf266bc19b69f7b602eb623cc6",
+      "sourceSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243",
+      "artifactSha256": "1e61350bb340f4747d286e9d40ff250cb552a1a6fc7fc551da48b5f023f6dfd0",
+      "metadataSha256": "d2cd9378ab1b66643275db5e10ca5abcec67df1db639af73073e2ecfe1c18af1",
       "rawRange": {
         "start": "2017Q1",
-        "end": "2026Q2",
-        "rows": 38
+        "end": "2026Q3",
+        "rows": 39
       },
-      "rows": 38,
+      "rows": 39,
       "missingValues": 12
     }
   },
@@ -72,7 +72,7 @@
       "changedSample": [],
       "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "previousSha256": "f1fb03c7923d2fb46d3061cad6a6a0f662c2b89ecf898360c571e20c34f8b42c",
-      "sourceSha256": "f1fb03c7923d2fb46d3061cad6a6a0f662c2b89ecf898360c571e20c34f8b42c"
+      "sourceSha256": "d0aadff9044d185a59c20f7113aec06926b44732c96fc3308210709914c337c7"
     },
     "000040499082": {
       "sourceId": "000040499082",
@@ -82,7 +82,7 @@
       "changedSample": [],
       "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "previousSha256": "0d98b71f8b3192331f822d907eb15327879d8ec52a5e9a450fc923c0f81ff2b9",
-      "sourceSha256": "0d98b71f8b3192331f822d907eb15327879d8ec52a5e9a450fc923c0f81ff2b9"
+      "sourceSha256": "e3dbfbd36ce6029741d19007e03fc7d38e2f2e3e6b40127ef085d39551d5dfbd"
     },
     "000040499028": {
       "sourceId": "000040499028",
@@ -92,7 +92,7 @@
       "changedSample": [],
       "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "previousSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
-      "sourceSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67"
+      "sourceSha256": "1379c7aa2b67d41db17867c6e1146338f935a526ce6a2b367a9ea3be42ac7883"
     },
     "000040499069": {
       "sourceId": "000040499069",
@@ -102,7 +102,7 @@
       "changedSample": [],
       "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "previousSha256": "7df9ce47c4b7545bd7366f0e6e2527509adfbe4ff381cc8e6d0ef50c63a44f67",
-      "sourceSha256": "7df9ce47c4b7545bd7366f0e6e2527509adfbe4ff381cc8e6d0ef50c63a44f67"
+      "sourceSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233"
     },
     "000040499087": {
       "sourceId": "000040499087",
@@ -112,7 +112,7 @@
       "changedSample": [],
       "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "previousSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
-      "sourceSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67"
+      "sourceSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243"
     }
   },
   "validation": {

@@ -518,7 +518,7 @@ export const PINNED_PROJECT_FILES = Object.freeze({
   "scripts/data-refresh/registry/schema.mjs":
     "bf9e0160a62fd416cdebf8721c398233094846316ac89db45882bbe066786d86",
   "scripts/data-refresh/runner.mjs":
-    "00a80824315f676253f663d01a7e5d2cb578419401858723cf18afaea8e33ab9",
+    "213512f36afba74f57959a9297113fd122a55d95684a324e07472f60ee82bd28",
   "scripts/data-refresh/lib/fs-safety.mjs":
     "cba224add605c97f437ec74ea4bffe191ac7997c9dc3545db8e540a3816e9cf3",
   "scripts/data-refresh/cli.mjs":
@@ -591,7 +591,7 @@ export const PINNED_PROJECT_FILES = Object.freeze({
   "src/types/data.ts": "877a8bf4193672663b1de06fb82cff6995fc097911fa9cdf7859652af4232009",
   "src/types/index.ts": "2ef6482f4a19da1f6950524164a0cc522b2463507d0e87be8f7eadd4cdf88928",
   "tests/data-quality/cpi-data-integrity.test.ts":
-    "afbc6b804a5f5120c3a5cd18ea5dbd4695b978d67db1b18541a9de9496feacdc",
+    "e0f5057778f04d87112ce0e24b956d817f815474c3fb9cc6b80f1fa336ba495b",
   "tests/data-quality/cti-basic-series-2025.test.ts":
     "9d0fe65f2b9816d3bd37cb601666043ed09d5a1f6fc486a87fd946019352edc3",
   "tests/data-quality/cti-data-integrity.test.ts":

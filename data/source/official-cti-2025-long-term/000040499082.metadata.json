@@ -10,14 +10,14 @@
   "sourceIdentity": {
     "kind": "estat-catalog-resource",
     "logicalSourceStatInfId": "000040499082",
-    "catalogResourceId": "000010962969",
+    "catalogResourceId": "000011030151",
     "legacyStatInfId": "000040499082",
     "downloadUrlHash": "951913ce3fa7b746aa1b091565ee13e66d1a280daaf4473175b05a5714aa4101",
     "title": "2025年基準消費動向指数_最新結果_2026年",
     "resourceTitle": "世帯消費動向指数_1-2-1_基本系列（季節調整値）_二人以上の世帯",
     "format": "XLSX",
-    "releaseDate": "2026-10-09",
-    "lastModifiedDate": "2026-10-09",
+    "releaseDate": "2026-11-10",
+    "lastModifiedDate": "2026-11-10",
     "identityMarkers": {
       "table": [
         "基本系列（季節調整値）"
@@ -41,7 +41,7 @@
   "requestedStart": "2005-01",
   "availabilityStart": "2002-01",
   "retrieval": {
-    "retrievedAt": "2026-11-08T15:26:51.996Z",
+    "retrievedAt": "2026-11-26T22:14:19.300Z",
     "updatedAt": null
   },
   "downloadUrlHash": "951913ce3fa7b746aa1b091565ee13e66d1a280daaf4473175b05a5714aa4101",
@@ -50,8 +50,8 @@
   "rawFile": "000040499082.raw",
   "normalizedFile": "000040499082.normalized.csv",
   "metadataFile": "000040499082.metadata.json",
-  "rawBytes": 110667,
-  "normalizedBytes": 382926,
+  "rawBytes": 111162,
+  "normalizedBytes": 384404,
   "parserVersion": "xlsx-0.20.3",
   "transformVersion": "cti-basic-2025-long-term-v2",
   "sourceHeaders": {
@@ -59,10 +59,10 @@
     "contentDisposition": null,
     "lastModified": null
   },
-  "rawSha256": "0d98b71f8b3192331f822d907eb15327879d8ec52a5e9a450fc923c0f81ff2b9",
-  "normalizedSha256": "de312aeb30b9046aa76c40465161f7e300618a48dd0db1132bc844178fae1d49",
-  "latestPublishedMonth": "2026-08",
-  "rowCount": 5720,
+  "rawSha256": "e3dbfbd36ce6029741d19007e03fc7d38e2f2e3e6b40127ef085d39551d5dfbd",
+  "normalizedSha256": "21b3d4dd32a69265d5a9c6acec6c9d4ee1f52bb1f946a97d2316682ee1392051",
+  "latestPublishedMonth": "2026-09",
+  "rowCount": 5742,
   "seriesCount": 22,
   "series": [
     {
@@ -200,6 +200,6 @@
     "changedSample": [],
     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "previousSha256": "0d98b71f8b3192331f822d907eb15327879d8ec52a5e9a450fc923c0f81ff2b9",
-    "sourceSha256": "0d98b71f8b3192331f822d907eb15327879d8ec52a5e9a450fc923c0f81ff2b9"
+    "sourceSha256": "e3dbfbd36ce6029741d19007e03fc7d38e2f2e3e6b40127ef085d39551d5dfbd"
   }
 }

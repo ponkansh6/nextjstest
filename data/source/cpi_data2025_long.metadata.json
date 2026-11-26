@@ -27,9 +27,9 @@
     ]
   },
   "sourceFileUrl": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040482945",
-  "artifactUpdatedAt": "2026-11-08",
-  "retrievedAt": "2026-11-08T15:26:30.765Z",
-  "csvSha256": "c829d33c5f6511f1887ea4f939cb8b42ececd14087e8e1cd12a9e74d63b0cbdd",
+  "artifactUpdatedAt": "2026-11-26",
+  "retrievedAt": "2026-11-26T22:13:57.462Z",
+  "csvSha256": "f54a0e7c2086008df33b7c2cbd0f6407965e6f7673f9a41c153beb5142edfc24",
   "officialSeriesMapFile": "cpi-2025-series-map.csv",
   "officialSeriesMapSha256": "d60244de9f459fc9561cbbf91bc224a590fdddc5898ee7de3e73229aaf21b76e",
   "officialSeriesSnapshotFile": "cpi-2025-official-series.csv",
@@ -38,8 +38,8 @@
   "officialSeriesSnapshotSourceSha256": "2e6335c191b459f3446e7f93cf38f4df9814c90371c794aac9d58efa337ee51b",
   "period": {
     "start": "1970年1月",
-    "end": "2026年9月",
-    "monthlyRows": 681
+    "end": "2026年10月",
+    "monthlyRows": 682
   },
   "seriesCount": 78,
   "extraction": {
@@ -47,11 +47,11 @@
     "frequency": "月次",
     "measure": "2025年=100 (2025年=100)",
     "categories": "2025年基準品目78系列",
-    "sourceRows": 60787,
-    "monthlyObservationCount": 52266,
+    "sourceRows": 60865,
+    "monthlyObservationCount": 52344,
     "nonMonthlyObservationCount": 8521,
     "pages": 1,
-    "apiTotalNumber": 60787,
+    "apiTotalNumber": 60865,
     "missingValuePolicy": "API明示欠測値は空欄として保持"
   },
   "selectedDistributionStatInfId": "000040482945",
@@ -65,8 +65,8 @@
     "statistics": "消費者物価指数",
     "cycle": "-",
     "surveyDate": "0",
-    "updatedDate": "2026-10-30",
-    "openDate": "2026-10-30",
+    "updatedDate": "2026-11-26",
+    "openDate": "2026-11-20",
     "unit": "2025年=100",
     "unitEvidence": "historical-overlap-plus-2025-base-year",
     "classification": "nationwide index; tab 1; 78 cat01 series",
@@ -80,20 +80,20 @@
     "cdTab": "1",
     "cdTimeFrom": "1970000101",
     "cdCat01": "0001,0161,0163,0166,0178,0168,0002,0157,0172,0003,0008,0009,0013,0016,0021,0022,0027,0028,0030,0033,0034,0037,0041,0042,0045,0164,0046,0165,0051,0054,0056,0057,0058,0059,0060,0061,0066,0070,0073,0077,0081,0082,0083,0084,0085,0089,0090,0094,0098,0103,0106,0107,0108,0109,0110,0111,0112,0113,0117,0118,0119,0120,0121,0122,0123,0128,0134,0138,0145,0146,0147,0151,0155,0156,0167,0162,0173,0169",
-    "latestReturnedTime": "202609",
+    "latestReturnedTime": "202610",
     "limit": 100000
   },
   "distributionSourceIdentity": {
     "kind": "estat-catalog-resource",
-    "catalogResourceId": "000010976829",
+    "catalogResourceId": "000011037075",
     "logicalSourceStatInfId": "000040482945",
     "legacyStatInfId": "000040482945",
     "downloadUrlHash": "4303a18f13c016ec7954c3026ae6c1998df3681d11ef33fe4bee1fb6fd7b8cb9",
-    "title": "2025年基準消費者物価指数_長期時系列データ_品目別価格指数_全国_月次_2026年9月",
+    "title": "2025年基準消費者物価指数_長期時系列データ_品目別価格指数_全国_月次_2026年10月",
     "resourceTitle": "全国_1_品目別価格指数（1970年1月～最新月）",
     "format": "CSV",
-    "releaseDate": "2026-10-23",
-    "lastModifiedDate": "2026-10-23",
+    "releaseDate": "2026-11-20",
+    "lastModifiedDate": "2026-11-20",
     "identityMarkers": {
       "table": [
         "品目別価格指数（1970年1月～最新月）"
@@ -109,16 +109,16 @@
       ]
     }
   },
-  "distributionFileSha256": "15c42c311c93266a6c7511ea6be17e38cd4abc4dc8ba5659f266284f91952083",
-  "distributionFileByteLength": 2156602,
+  "distributionFileSha256": "008a01c5258a495e680de107ae68f6e8a0814f4ec0e2d5cfdcbc3c0b919ca17b",
+  "distributionFileByteLength": 2160972,
   "distributionApiIdentity": {
     "startMonth": "197001",
-    "endMonth": "202609",
-    "periodCount": 681,
+    "endMonth": "202610",
+    "periodCount": 682,
     "seriesCount": 78,
-    "comparedValueCount": 53118,
+    "comparedValueCount": 53196,
     "mismatchCount": 0,
-    "sha256": "8e4ee5906af547503a4eb0805c8ab3c29b7e639b11891922fef721f3bfab8c3b"
+    "sha256": "a3bff80b2d94f270a207779ca6e3283502985f36fb3d09de969a588019bfa4d7"
   },
   "revisionSummary": {
     "count": 0,
@@ -138,17 +138,17 @@
     "candidateCount": 1,
     "statsDataId": "0004052037",
     "title": "消費者物価指数（2025年基準）",
-    "updatedDate": "2026-10-30",
-    "openDate": "2026-10-30",
+    "updatedDate": "2026-11-26",
+    "openDate": "2026-11-20",
     "fileCandidate": {
       "identityStatInfId": "000040482945",
-      "catalogResourceId": "000010976829",
+      "catalogResourceId": "000011037075",
       "legacyStatInfId": "000040482945",
-      "title": "2025年基準消費者物価指数_長期時系列データ_品目別価格指数_全国_月次_2026年9月",
+      "title": "2025年基準消費者物価指数_長期時系列データ_品目別価格指数_全国_月次_2026年10月",
       "resourceTitle": "全国_1_品目別価格指数（1970年1月～最新月）",
       "format": "CSV",
-      "releaseDate": "2026-10-23",
-      "lastModifiedDate": "2026-10-23",
+      "releaseDate": "2026-11-20",
+      "lastModifiedDate": "2026-11-20",
       "candidateCount": 1
     }
   }

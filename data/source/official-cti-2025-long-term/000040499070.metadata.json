@@ -6,18 +6,18 @@
   "unit": "指数",
   "statInfId": "000040499070",
   "logicalSourceStatInfId": "000040499070",
-  "legacyStatInfId": "000040513260",
+  "legacyStatInfId": "000040525898",
   "sourceIdentity": {
     "kind": "estat-catalog-resource",
     "logicalSourceStatInfId": "000040499070",
-    "catalogResourceId": "000010962986",
-    "legacyStatInfId": "000040513260",
-    "downloadUrlHash": "8b80de2e7a4c63388e1a4d00f5ff5fe49424b115880abb9ddb5c8e031cf73d09",
-    "title": "2025年基準消費動向指数_統計表_月次_2026年8月",
+    "catalogResourceId": "000011029902",
+    "legacyStatInfId": "000040525898",
+    "downloadUrlHash": "4c57cc73584ebda01e471ca5fe0044279529897992301c02a22582f716d91fc9",
+    "title": "2025年基準消費動向指数_統計表_月次_2026年9月",
     "resourceTitle": "世帯消費動向指数_1-1-1_基本系列（原数値）_二人以上の世帯、二人以上の世帯のうち勤労者世帯",
     "format": "XLSX",
-    "releaseDate": "2026-10-09",
-    "lastModifiedDate": "2026-10-09",
+    "releaseDate": "2026-11-10",
+    "lastModifiedDate": "2026-11-10",
     "identityMarkers": {
       "table": [
         "基本系列（原数値）"
@@ -43,17 +43,17 @@
   "requestedStart": "2005-01",
   "availabilityStart": "2002-01",
   "retrieval": {
-    "retrievedAt": "2026-11-08T15:26:51.996Z",
+    "retrievedAt": "2026-11-26T22:14:19.300Z",
     "updatedAt": null
   },
-  "downloadUrlHash": "8b80de2e7a4c63388e1a4d00f5ff5fe49424b115880abb9ddb5c8e031cf73d09",
+  "downloadUrlHash": "4c57cc73584ebda01e471ca5fe0044279529897992301c02a22582f716d91fc9",
   "officialUrl": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040499070",
   "encoding": "binary/official",
   "rawFile": "000040499070.raw",
   "normalizedFile": "000040499070.normalized.csv",
   "metadataFile": "000040499070.metadata.json",
-  "rawBytes": 331425,
-  "normalizedBytes": 329121,
+  "rawBytes": 333106,
+  "normalizedBytes": 330389,
   "parserVersion": "xlsx-0.20.3",
   "transformVersion": "cti-basic-2025-long-term-v2",
   "sourceHeaders": {
@@ -61,10 +61,10 @@
     "contentDisposition": null,
     "lastModified": null
   },
-  "rawSha256": "f1fb03c7923d2fb46d3061cad6a6a0f662c2b89ecf898360c571e20c34f8b42c",
-  "normalizedSha256": "ab915edf26906997dc52c0fd1ee3cb46ea8aed57ad03a4432528537cf50d71d0",
-  "latestPublishedMonth": "2026-08",
-  "rowCount": 5720,
+  "rawSha256": "d0aadff9044d185a59c20f7113aec06926b44732c96fc3308210709914c337c7",
+  "normalizedSha256": "b6e80b1fd6c73358da5f459bb7d686d749c50da7e18b671c686de1511f9222d4",
+  "latestPublishedMonth": "2026-09",
+  "rowCount": 5742,
   "seriesCount": 22,
   "series": [
     {
@@ -202,6 +202,6 @@
     "changedSample": [],
     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
     "previousSha256": "f1fb03c7923d2fb46d3061cad6a6a0f662c2b89ecf898360c571e20c34f8b42c",
-    "sourceSha256": "f1fb03c7923d2fb46d3061cad6a6a0f662c2b89ecf898360c571e20c34f8b42c"
+    "sourceSha256": "d0aadff9044d185a59c20f7113aec06926b44732c96fc3308210709914c337c7"
   }
 }

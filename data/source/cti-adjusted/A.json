@@ -1,7 +1,7 @@
 {
   "metadata": {
     "schemaVersion": "adjusted-cti-annual-v1",
-    "revision": "2026-11-08",
+    "revision": "2026-11-26",
     "statisticalCode": "00200567",
     "source": "総務省統計局 e-Stat CTI",
     "artifact": "A.json",
@@ -14,15 +14,15 @@
     "logicalSourceStatInfId": "000040499087",
     "sourceIdentity": {
       "kind": "estat-catalog-resource",
-      "catalogResourceId": "000010962974",
+      "catalogResourceId": "000011030156",
       "legacyStatInfId": "000040499087",
       "downloadUrlHash": "a6f3b269245a45ae8dbe3677a985cd49ca44c52b45644aad80252443d06ad2ef",
       "title": "2025年基準消費動向指数_最新結果_2026年",
       "format": "XLSX",
-      "releaseDate": "2026-10-09",
-      "lastModifiedDate": "2026-10-09"
+      "releaseDate": "2026-11-10",
+      "lastModifiedDate": "2026-11-10"
     },
-    "retrievedAt": "2026-11-08T15:26:51.996Z",
+    "retrievedAt": "2026-11-26T22:14:19.300Z",
     "baseYear": 2025,
     "unit": "指数",
     "valueType": "原数値（名目指数）",
@@ -38,8 +38,8 @@
     },
     "yearization": null,
     "missingRepresentation": "- は null。補完・補間なし。",
-    "sha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
-    "sourceSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
+    "sha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243",
+    "sourceSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243",
     "sourceFormat": "xlsx",
     "sourceRevisionAudit": {
       "sourceId": "000040499087",
@@ -49,7 +49,7 @@
       "changedSample": [],
       "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
       "previousSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
-      "sourceSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67"
+      "sourceSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243"
     }
   },
   "categoryOrder": [

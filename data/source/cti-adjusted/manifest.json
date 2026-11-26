@@ -1,26 +1,26 @@
 {
   "schemaVersion": "adjusted-cti-annual-v1",
-  "revision": "2026-11-08",
+  "revision": "2026-11-26",
   "statisticalCode": "00200567",
   "artifacts": {
     "B": {
       "path": "B.json",
-      "sha256": "b68cbb33f10c594c47f76db6d0285ff3b81e136a23309f4f49f597b280596de9",
-      "revision": "2026-11-08",
+      "sha256": "55a150042766b4d3eecc75e5396f6561a90dceff3175654dde1215491ec1528b",
+      "revision": "2026-11-26",
       "statInfId": "000040499069",
       "logicalSourceStatInfId": "000040499069",
-      "catalogResourceId": "000010962956",
+      "catalogResourceId": "000011030138",
       "legacyStatInfId": "000040499069",
       "downloadUrlHash": "ffeb37eb3693fbe998a4ade14b59b6d76380c87ac51b66d6b2bb7a794a7b8d6d",
       "status": "ready"
     },
     "A": {
       "path": "A.json",
-      "sha256": "0174f0a6085c994fd962dd8927da444390f020d5d7f1c64e86ac3e4b25696b5c",
-      "revision": "2026-11-08",
+      "sha256": "e801206155bcf68c11c8fc8d71a7a327b9413097daf572d1e4794c9d5c67db8c",
+      "revision": "2026-11-26",
       "statInfId": "000040499087",
       "logicalSourceStatInfId": "000040499087",
-      "catalogResourceId": "000010962974",
+      "catalogResourceId": "000011030156",
       "legacyStatInfId": "000040499087",
       "downloadUrlHash": "a6f3b269245a45ae8dbe3677a985cd49ca44c52b45644aad80252443d06ad2ef",
       "status": "ready"
@@ -36,15 +36,15 @@
     "quarterlyNominal": {
       "path": "../cti_data2025_distribution_adjusted_quarterly.csv",
       "metadataPath": "../cti_data2025_distribution_adjusted_quarterly.metadata.json",
-      "sha256": "e32f7e3627718874cd85cae386216b370563b6ef7dba3ff686a5b456cba4dd78",
-      "metadataSha256": "2f0e860162ee138d33e289023f4002a97322ccaf266bc19b69f7b602eb623cc6",
-      "revision": "2026-11-08",
+      "sha256": "1e61350bb340f4747d286e9d40ff250cb552a1a6fc7fc551da48b5f023f6dfd0",
+      "metadataSha256": "d2cd9378ab1b66643275db5e10ca5abcec67df1db639af73073e2ecfe1c18af1",
+      "revision": "2026-11-26",
       "statInfId": "000040499087",
       "logicalSourceStatInfId": "000040499087",
-      "catalogResourceId": "000010962974",
+      "catalogResourceId": "000011030156",
       "legacyStatInfId": "000040499087",
       "downloadUrlHash": "a6f3b269245a45ae8dbe3677a985cd49ca44c52b45644aad80252443d06ad2ef",
-      "sourceSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
+      "sourceSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243",
       "status": "ready"
     }
   },

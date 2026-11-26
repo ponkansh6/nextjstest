@@ -58,6 +58,12 @@ const parseJapaneseMonth = (value: string): number => {
   return Number(match[1]) * 12 + Number(match[2]) - 1;
 };
 
+const toMonthCode = (value: string): string => {
+  const match = value.match(/^(\d{4})年(\d{1,2})月$/);
+  if (!match) throw new Error(`Invalid CPI month: ${value}`);
+  return `${match[1]}${match[2].padStart(2, "0")}`;
+};
+
 describe("CPI Data Integrity", () => {
   let cpiData: CpiData[];
 
@@ -116,10 +122,10 @@ describe("CPI Data Integrity", () => {
         cdArea: "00000",
         cdTab: "1",
         startTime: "197001",
-        endTime: "202608",
       });
+      expect(metadata.apiRetrievalConditions.endTime).toMatch(/^\d{6}$/);
       expect(metadata.refreshApiRetrievalConditions).toMatchObject({
-        latestReturnedTime: "202609",
+        latestReturnedTime: toMonthCode(metadata.period.end),
       });
       expect(metadata.sourceFileUrl).toContain(`statInfId=${metadata.statInfId}`);
       expect(metadata.artifactUpdatedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);

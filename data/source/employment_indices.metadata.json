@@ -2,7 +2,7 @@
   "source": "e-Stat 毎月勤労統計調査 長期時系列（実数・指数累積データ）",
   "sourceUrl": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000032189777",
   "statInfId": "000032189777",
-  "sourceSha256": "c74ac8db3f05a3cb0849beda27da17fb0d2b153ef2deb20dc122e5044be1bc65",
+  "sourceSha256": "6b3c6cf3dc54df118b56e67766a3511dbad0cfdc9d3735559d4f6af84ae5e5cd",
   "extraction": {
     "industry": "TL",
     "establishmentSize": "T",
@@ -12,21 +12,21 @@
     "series": "常用雇用",
     "sourceColumn": "常用雇用",
     "sourceEncoding": "CP932",
-    "period": "1990-01 through 2026-08",
-    "monthlyCoverage": "1990-01 through 2026-08",
+    "period": "1990-01 through 2026-09",
+    "monthlyCoverage": "1990-01 through 2026-09",
     "preMonthlyCoverage": "1952-01 through 1989-12 is not available in the source and is represented by -",
     "aggregation": "calendar-year average copied from official CY rows; half-year, quarter, and fiscal-year averages emitted only when every constituent month is present",
     "missingDataPolicy": "official missing values remain missing; no zero or inferred values are introduced"
   },
   "normalizedCsv": "data/source/employment_indices.csv",
-  "normalizedCsvSha256": "8743e01a445b2f89106c2f48db1008683b316641544d7e3eeff66d417159fd69",
+  "normalizedCsvSha256": "c4047013c045ebabdf7b131e62e714065a5bbfbfd99153c8583fdd1fd21419c7",
   "excludedCrossSection": "data/source/monthly_labor_statistics_actual_snapshot.csv",
   "period": {
     "start": "1990-01",
-    "end": "2026-08",
-    "monthlyRows": 440
+    "end": "2026-09",
+    "monthlyRows": 441
   },
-  "retrievedAt": "2026-11-08T15:26:57.076Z",
+  "retrievedAt": "2026-11-26T22:14:24.471Z",
   "revisionAudit": {
     "overlapCount": 440,
     "annualOverlapCount": 36,
