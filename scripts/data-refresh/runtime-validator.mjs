@@ -514,11 +514,11 @@ export const PINNED_PROJECT_FILES = Object.freeze({
   "scripts/data-refresh/adapters/earnings.mjs":
     "c80ff9cd1b9494d85a2363c09f36d0e2bfe48f8f13273da307d44482c017e493",
   "scripts/data-refresh/registry/index.mjs":
-    "9406c73751d0626fc4f66d095846e100357de43db9170e5879d75e023b2dd36b",
+    "701f786b81a3399a4416997f834098dd3c734785f1073247ca817b344c75478d",
   "scripts/data-refresh/registry/schema.mjs":
     "bf9e0160a62fd416cdebf8721c398233094846316ac89db45882bbe066786d86",
   "scripts/data-refresh/runner.mjs":
-    "44b837dcca90b5be1f834d17b519f47e74fabd9a878f42487896e57b99b79e6a",
+    "00a80824315f676253f663d01a7e5d2cb578419401858723cf18afaea8e33ab9",
   "scripts/data-refresh/lib/fs-safety.mjs":
     "cba224add605c97f437ec74ea4bffe191ac7997c9dc3545db8e540a3816e9cf3",
   "scripts/data-refresh/cli.mjs":
@@ -548,7 +548,7 @@ export const PINNED_PROJECT_FILES = Object.freeze({
   "server/lib/data-loader/cpiLoader.ts":
     "11219c314ed787a8f6f0fd9ac68a2018cc468208289c643cb27d8c8ff0ee3948",
   "server/lib/data-loader/cpiSource.ts":
-    "45b68b8117557cc2fb8127dac255d8011d5a1dafd47c778e2b8ee60e2f00f379",
+    "090396b433e0987faf01139d45ec6a38491afc709c2aa2fd16477505c74add50",
   "server/lib/data-loader/cpiValidation.ts":
     "d5810e1f9c608c8f81f33164e9d86b113746c9e3905bfaed9447106374debf3a",
   "server/lib/data-loader/ctiAdjusted.ts":

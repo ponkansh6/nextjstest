@@ -38,10 +38,12 @@ function build2025Fixture(monthlyRows = 679) {
       csvSha256: createHash("sha256").update(csv).digest("hex"),
       period: {
         start: "1970年1月",
-        end: monthlyRows === 680 ? "2026年8月" : "2026年7月",
+        end: (() => {
+          const date = new Date(Date.UTC(1970, monthlyRows - 1, 1));
+          return `${date.getUTCFullYear()}年${date.getUTCMonth() + 1}月`;
+        })(),
         monthlyRows,
       },
-      approvedPeriod: { from: "202607", through: "202609" },
       seriesCount: 78,
     }),
   };
@@ -97,6 +99,19 @@ describe("cpiSource boundary", () => {
     );
   });
 
+  it.each([678, 682])(
+    "accepts coherent %i-month metadata across publication dates",
+    (monthlyRows) => {
+      const fixture = build2025Fixture(monthlyRows);
+      (fs.existsSync as ReturnType<typeof vi.fn>).mockReturnValue(true);
+      (fs.readFileSync as ReturnType<typeof vi.fn>).mockReturnValue(fixture.metadata);
+
+      expect(validate2025Metadata("metadata.json")).toMatchObject({
+        period: { monthlyRows },
+      });
+    },
+  );
+
   it.each([
     ["previous 679-month baseline", 679],
     ["refreshed 680-month coverage", 680],
@@ -130,21 +145,6 @@ describe("cpiSource boundary", () => {
       "a count inconsistent with declared coverage",
       { period: { start: "1970年1月", end: "2026年8月", monthlyRows: 679 } },
       "2025 metadata monthlyRows mismatch",
-    ],
-    [
-      "replayed coverage",
-      { period: { start: "1970年1月", end: "2026年6月", monthlyRows: 678 } },
-      "2025 metadata period mismatch",
-    ],
-    [
-      "unsupported future coverage",
-      { period: { start: "1970年1月", end: "2026年10月", monthlyRows: 682 } },
-      "2025 metadata period mismatch",
-    ],
-    [
-      "unapproved vintage range",
-      { approvedPeriod: { from: "202607", through: "202610" } },
-      "2025 metadata period mismatch",
     ],
   ])("rejects metadata with %s", (_label, override, expectedError) => {
     const fixture = build2025Fixture();

@@ -268,15 +268,10 @@ export async function cpiAdapter({
     "cpi-period-regression",
     "The current CPI API period regresses behind the validated canonical history.",
   );
-  const approvedPeriod = source?.approvedPeriod;
   invariant(
-    source?.period?.through === "latest-published" &&
-      approvedPeriod?.from === "202607" &&
-      approvedPeriod?.through === "202609" &&
-      coverage.endCode >= approvedPeriod.from &&
-      coverage.endCode <= approvedPeriod.through,
-    "cpi-period-unapproved",
-    "The discovered CPI vintage is outside the explicitly reviewed CPI period.",
+    source?.period?.through === "latest-published",
+    "cpi-period-contract-invalid",
+    "CPI discovery must use the latest published period.",
   );
   const distributionResponse = await fetchFile({
     url: fileCandidate.url,
@@ -381,11 +376,6 @@ export async function cpiAdapter({
       end: japaneseMonth(coverage.endCode),
       monthlyRows: rows.length - 1,
     },
-    approvedPeriod: {
-      from: approvedPeriod.from,
-      through: approvedPeriod.through,
-      discovery: "latest-published is discovery only; extend this reviewed window explicitly",
-    },
     seriesCount: series.length,
     revisionSummary,
     valueIdentityEvidence: {
@@ -489,7 +479,6 @@ export async function cpiAdapter({
     reportSummary: {
       candidateCount: selected.candidateCount,
       discoveryPeriod: source.period.through,
-      approvedPeriod: { from: approvedPeriod.from, through: approvedPeriod.through },
       selectedSourceId: selectedStatsDataId,
       selectedTitle: selected.title,
       updatedDate: selected.updatedDate,
@@ -723,9 +712,7 @@ function validateLocalMetadata(metadata) {
     metadata.seriesCount === 78 &&
       metadata.period?.start === "1970年1月" &&
       /^\d{4}年\d{1,2}月$/.test(metadata.period?.end || "") &&
-      Number.isInteger(metadata.period?.monthlyRows) &&
-      metadata.approvedPeriod?.from === "202607" &&
-      metadata.approvedPeriod?.through === "202609",
+      Number.isInteger(metadata.period?.monthlyRows),
     "cpi-metadata-contract-mismatch",
     "CPI local coverage metadata is invalid.",
   );

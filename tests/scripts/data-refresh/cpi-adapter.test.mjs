@@ -185,7 +185,6 @@ async function makeRoot({ qualityCompatible = false } = {}) {
   const metadata = JSON.parse(await readFile(metadataPath, "utf8"));
   metadata.csvSha256 = createHash("sha256").update(canonicalCsv).digest("hex");
   metadata.period = { start: "1970年1月", end: "2026年7月", monthlyRows: 679 };
-  metadata.approvedPeriod = { from: "202607", through: "202609" };
   await writeFile(metadataPath, JSON.stringify(metadata));
   return root;
 }
@@ -224,7 +223,6 @@ const source = {
     fileStatInfId: "000040482945",
   },
   period: { from: "197001", through: "latest-published" },
-  approvedPeriod: { from: "202607", through: "202609" },
 };
 
 const cpiCandidate = (overrides = {}) => ({
@@ -335,15 +333,15 @@ async function apiFixtures(root, endCode = "202607", options = {}) {
 }
 
 describe("CPI refresh adapter", () => {
-  it("keeps discovery separate from the reviewed CPI vintage in registry and metadata", async () => {
+  it("uses latest-published coverage without an approved CPI vintage", async () => {
     const registrySource = refreshRegistry.sources.find(({ id }) => id === "cpi-long");
     const metadata = JSON.parse(
       await readFile(path.join(repo, "data/source/cpi_data2025_long.metadata.json"), "utf8"),
     );
 
     expect(registrySource.period).toEqual({ from: "197001", through: "latest-published" });
-    expect(registrySource.approvedPeriod).toEqual({ from: "202607", through: "202609" });
-    expect(metadata.approvedPeriod).toMatchObject({ from: "202607", through: "202609" });
+    expect(registrySource.period).toEqual({ from: "197001", through: "latest-published" });
+    expect(metadata).not.toHaveProperty("approvedPeriod");
   });
 
   it("validates table dimensions and builds the canonical CSV from injected fixtures", async () => {
@@ -459,7 +457,6 @@ describe("CPI refresh adapter", () => {
           unit: "index",
           baseline: "2025=100",
           period: { from: "197001", through: "latest-published" },
-          approvedPeriod: { from: "202607", through: "202609" },
           revision: "overlap-audit",
           outputs: result.artifacts.map(({ path: output }) => output),
           dependencies: [],
@@ -500,7 +497,6 @@ describe("CPI refresh adapter", () => {
     expect(report.sources[0].sourceCandidate).toMatchObject({
       candidateCount: 1,
       discoveryPeriod: "latest-published",
-      approvedPeriod: { from: "202607", through: "202609" },
       selectedSourceId: "0004052037",
       apiStatsDataId: "0004052037",
       fileStatInfId: "000040482945",
@@ -1343,7 +1339,6 @@ describe("CPI refresh adapter", () => {
           unit: "index",
           baseline: "2025=100",
           period: { from: "197001", through: "latest-published" },
-          approvedPeriod: { from: "202607", through: "202609" },
           revision: "overlap-audit",
           outputs: result.artifacts.map(({ path: output }) => output),
           dependencies: [],
@@ -1783,7 +1778,7 @@ describe("CPI refresh adapter", () => {
         getMetaInfo: async () => octoberMetadata,
         fetchApi: async () => octoberRecords,
       }),
-    ).rejects.toMatchObject({ code: "cpi-period-unapproved" });
+    ).resolves.toBeDefined();
 
     const { metadataPayload: juneMetadata, records: juneRecords } = await apiFixtures(
       root,

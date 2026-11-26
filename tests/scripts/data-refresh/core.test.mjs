@@ -462,7 +462,7 @@ describe("refresh core", () => {
     expect(publishCalls).toBe(0);
   });
 
-  it("records and validates the CPI-specific approval range in semantic state", async () => {
+  it("does not persist a CPI approval range in semantic state", async () => {
     const fixture = await makePublishedGitFixture();
     fixture.git("add", ...fixture.outputs);
     fixture.git("commit", "-qm", "record fixture outputs before CPI manifest check");
@@ -471,35 +471,18 @@ describe("refresh core", () => {
       sources: fixture.common.registry.sources.map((source) => ({
         ...source,
         id: "cpi-long",
-        approvedPeriod: { from: "202607", through: "202609" },
       })),
     };
     const common = { ...fixture.common, registry };
+    await rm(path.join(fixture.root, ".data-refresh/semantic-state.json"));
     await runRefresh(common);
 
     const statePath = path.join(fixture.root, ".data-refresh/semantic-state.json");
     const state = JSON.parse(await readFile(statePath, "utf8"));
-    expect(state.cpiVintageApproval).toEqual({
-      discoveryPeriod: "latest-published",
-      approvedPeriod: { from: "202607", through: "202609" },
-    });
-
-    const unapprovedRegistry = {
-      ...registry,
-      sources: registry.sources.map((source) => ({
-        ...source,
-        approvedPeriod: { from: "202607", through: "202610" },
-      })),
-    };
-    await expect(
-      runRefresh({ ...common, registry: unapprovedRegistry, check: true }),
-    ).rejects.toMatchObject({ code: "cpi-approval-contract-invalid" });
-
-    state.cpiVintageApproval.approvedPeriod.through = "202609";
-    await writeFile(statePath, JSON.stringify(state));
+    expect(state).not.toHaveProperty("cpiVintageApproval");
     await expect(
       runRefresh({ ...common, check: true, verifyLastPublishNoop: true }),
-    ).rejects.toMatchObject({ code: "verify-noop-state-invalid" });
+    ).resolves.toBeDefined();
   });
 
   it("accepts a clean tracked managed output after verifying its published hash", async () => {

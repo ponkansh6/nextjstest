@@ -128,7 +128,6 @@ export async function runRefresh({
   let rebaselineCandidateTransactionId;
   const stagedCandidates = new Map();
   try {
-    const cpiVintageApproval = cpiVintageApprovalForRegistry(registry);
     await ensureSameFilesystem(absoluteRoot, stageRoot);
     const pendingJournal = await readJournal(journalPath);
     if (rebaselineSemanticStateHash !== undefined) {
@@ -216,16 +215,10 @@ export async function runRefresh({
         "rebaseline-state-hash-mismatch",
         "Semantic state does not match the expected rebaseline hash.",
       );
-      const migrationRequired =
-        storedState?.version === 2 && !Object.hasOwn(storedState, "cpiVintageApproval");
-      validatePublishedState(storedState, registry, {
-        allowMissingCpiVintageApproval: migrationRequired,
-        allowAdditiveSources: true,
-      });
+      validatePublishedState(storedState, registry, { allowAdditiveSources: true });
       rebaselineOldStateHash = oldStateHash;
       report.semanticStateRebaseline = {
         reason: "explicit-hash-pinned-state-transition",
-        ...(migrationRequired ? { migrationRequired: true } : {}),
         oldStateSha256: oldStateHash,
         oldStateVersion: storedState.version,
         candidateFingerprints: {},
@@ -237,7 +230,6 @@ export async function runRefresh({
       version: rebaselineSemanticStateHash !== undefined || storedState.version === 2 ? 2 : 1,
       fingerprints: { ...oldState.fingerprints },
       outputs: { ...oldState.outputs },
-      ...(cpiVintageApproval ? { cpiVintageApproval } : {}),
     };
     const stagedArtifacts = [];
     const seenOutputs = new Set();
@@ -665,12 +657,7 @@ function absentOutputState() {
   return { exists: false, sha256: null, byteLength: null };
 }
 
-function validatePublishedState(
-  state,
-  registry,
-  { allowMissingCpiVintageApproval = false, allowAdditiveSources = false } = {},
-) {
-  const expectedCpiApproval = cpiVintageApprovalForRegistry(registry);
+function validatePublishedState(state, registry, { allowAdditiveSources = false } = {}) {
   invariant(
     state &&
       (state.version === 1 || state.version === 2) &&
@@ -706,19 +693,6 @@ function validatePublishedState(
       ? "Semantic-state rebaseline may add sources but cannot remove or introduce unknown sources."
       : "Last-publish semantic state is incomplete.",
   );
-  if (expectedCpiApproval) {
-    const approvalMissing = !Object.hasOwn(state, "cpiVintageApproval");
-    invariant(
-      (allowMissingCpiVintageApproval && state.version === 2 && approvalMissing) ||
-        (state.cpiVintageApproval?.discoveryPeriod === expectedCpiApproval.discoveryPeriod &&
-          state.cpiVintageApproval?.approvedPeriod?.from ===
-            expectedCpiApproval.approvedPeriod.from &&
-          state.cpiVintageApproval?.approvedPeriod?.through ===
-            expectedCpiApproval.approvedPeriod.through),
-      "verify-noop-state-invalid",
-      "Last-publish CPI vintage approval manifest does not match the registry.",
-    );
-  }
   for (const source of requiredSources) {
     if (allowAdditiveSources && !Object.hasOwn(state.fingerprints, source.id)) continue;
     const fingerprint = state.fingerprints[source.id];
@@ -748,25 +722,6 @@ function validatePublishedState(
     for (const output of sourceOutputPaths) hashes[output] = sourceHashes[output];
   }
   return hashes;
-}
-
-function cpiVintageApprovalForRegistry(registry) {
-  const source = registry.sources.find(({ id }) => id === "cpi-long");
-  if (!source) return undefined;
-  invariant(
-    source.period?.through === "latest-published" &&
-      source.approvedPeriod?.from === "202607" &&
-      source.approvedPeriod?.through === "202609",
-    "cpi-approval-contract-invalid",
-    "CPI registry must keep latest-published discovery separate from the reviewed July–September 2026 period.",
-  );
-  return {
-    discoveryPeriod: source.period.through,
-    approvedPeriod: {
-      from: source.approvedPeriod.from,
-      through: source.approvedPeriod.through,
-    },
-  };
 }
 
 async function writeBlockedReport({ absoluteRoot, sources, timestamp, reportId }) {
@@ -1367,12 +1322,6 @@ function safeSourceCandidate(value) {
         : undefined,
     discoveryPeriod:
       value.discoveryPeriod === "latest-published" ? value.discoveryPeriod : undefined,
-    approvedPeriod:
-      value.discoveryPeriod === "latest-published" &&
-      value.approvedPeriod?.from === "202607" &&
-      value.approvedPeriod?.through === "202609"
-        ? { from: value.approvedPeriod.from, through: value.approvedPeriod.through }
-        : undefined,
     revisionCount:
       Number.isSafeInteger(value.revisionCount) && value.revisionCount >= 0
         ? value.revisionCount

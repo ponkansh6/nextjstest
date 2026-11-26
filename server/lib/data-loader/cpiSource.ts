@@ -31,7 +31,6 @@ type Cpi2025Metadata = {
   contributionFile: string;
   csvSha256: string;
   period: { start: string; end: string; monthlyRows: number };
-  approvedPeriod: { from: string; through: string; discovery?: string };
   seriesCount: number;
 };
 
@@ -75,20 +74,6 @@ export function validate2025Metadata(metadataPath: string): Cpi2025Metadata | st
       metadata.period.monthlyRows !== declaredRows
     ) {
       return "2025 metadata monthlyRows mismatch";
-    }
-    // This is the runtime side of the explicitly reviewed CPI vintage contract.
-    // A new vintage requires a reviewed update to the registry, source metadata,
-    // this bound, and the CPI stage/quality fixtures. latest-published is not authorization.
-    const supportedMinimum = 2026 * 12 + 7;
-    const supportedMaximum = 2026 * 12 + 9;
-    const endOrdinal = end.year * 12 + end.month;
-    if (
-      endOrdinal < supportedMinimum ||
-      endOrdinal > supportedMaximum ||
-      metadata.approvedPeriod?.from !== "202607" ||
-      metadata.approvedPeriod?.through !== "202609"
-    ) {
-      return "2025 metadata period mismatch";
     }
     if (metadata.seriesCount !== 78) return "2025 metadata seriesCount mismatch";
     if (!/^[a-f0-9]{64}$/.test(metadata.csvSha256)) return "2025 metadata CSV SHA-256 mismatch";

@@ -41,11 +41,6 @@
     "end": "2026年9月",
     "monthlyRows": 681
   },
-  "approvedPeriod": {
-    "from": "202607",
-    "through": "202609",
-    "discovery": "latest-published is discovery only; extend this reviewed window explicitly"
-  },
   "seriesCount": 78,
   "extraction": {
     "area": "全国 (cdArea=00000)",
