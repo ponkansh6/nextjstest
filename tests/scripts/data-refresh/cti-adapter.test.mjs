@@ -250,18 +250,27 @@ async function longTermFixtures() {
   return sources;
 }
 
-function withoutLastCurrentMonths(bytes, count) {
+function withoutCurrentHouseholdMonthsAfter(bytes, lastIncludedMonth) {
   const workbook = XLSX.read(bytes, { type: "buffer", raw: false, WTF: true });
   const rows = XLSX.utils.sheet_to_json(workbook.Sheets["総・月(原)"], {
     header: 1,
     raw: false,
     defval: "",
   });
-  const trailingMonthIndexes = rows
-    .flatMap((row, index) => (String(row[0]).trim() === "00401" ? [index] : []))
-    .slice(-count);
-  for (const index of trailingMonthIndexes.reverse()) rows.splice(index, 1);
-  workbook.Sheets["総・月(原)"] = XLSX.utils.aoa_to_sheet(rows);
+  const [lastIncludedYear, lastIncludedMonthNumber] = lastIncludedMonth.split("-").map(Number);
+  const rowsThroughCutoff = rows.filter((row) => {
+    if (String(row[0]).trim() !== "00401") return true;
+    const match = String(row[8]).match(/^(\d{4})年(\d{1,2})月$/);
+    if (!match) return true;
+    const year = Number(match[1]);
+    const month = Number(match[2]);
+    return (
+      year < lastIncludedYear || (year === lastIncludedYear && month <= lastIncludedMonthNumber)
+    );
+  });
+  if (rowsThroughCutoff.length === rows.length)
+    throw new Error("fixture has no current household months after cutoff");
+  workbook.Sheets["総・月(原)"] = XLSX.utils.aoa_to_sheet(rowsThroughCutoff);
   return Buffer.from(XLSX.write(workbook, { type: "buffer", bookType: "xlsx" }));
 }
 
@@ -1356,9 +1365,9 @@ describe("CTI refresh adapter", () => {
     ).rejects.toThrow(/periods are not continuous/);
   });
 
-  it("rejects incomplete current monthly coverage instead of treating 114 months as current", async () => {
+  it("rejects current household coverage ending before the minimum current month", async () => {
     const bytes = await longTermFixtures();
-    bytes["000040499069"] = withoutLastCurrentMonths(bytes["000040499069"], 2);
+    bytes["000040499069"] = withoutCurrentHouseholdMonthsAfter(bytes["000040499069"], "2026-06");
     expect(() =>
       parseCtiCurrentHouseholdMonthly(bytes["000040499069"], {
         kind: "basic",

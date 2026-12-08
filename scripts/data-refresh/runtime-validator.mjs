@@ -593,7 +593,7 @@ export const PINNED_PROJECT_FILES = Object.freeze({
   "tests/data-quality/cpi-data-integrity.test.ts":
     "e0f5057778f04d87112ce0e24b956d817f815474c3fb9cc6b80f1fa336ba495b",
   "tests/data-quality/cti-basic-series-2025.test.ts":
-    "9d0fe65f2b9816d3bd37cb601666043ed09d5a1f6fc486a87fd946019352edc3",
+    "bd3b3460f20941ec8e5721609feebf4cdee4d6c98fc7721b8de08a5e8697cfdf",
   "tests/data-quality/cti-data-integrity.test.ts":
     "85f15163e32ffc7c69be4782dcba2cca27768bf9a39967e10fe07084bddc580a",
   "tests/data-quality/cti-source-integrity.test.ts":

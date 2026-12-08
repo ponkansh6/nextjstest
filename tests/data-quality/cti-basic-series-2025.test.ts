@@ -209,9 +209,19 @@ describe("2025 CTI long-term artifact", () => {
       Array.from({ length: 12 }, (_, index) =>
         output.raw.get(`2025-${String(index + 1).padStart(2, "0")}`)!,
       ).reduce((sum, value) => sum + value, 0) / 12;
+    const raw12MonthIndex = (startYear: number, startMonth: number) => {
+      const rawValues = Array.from({ length: 12 }, (_, index) => {
+        const monthIndex = startMonth - 1 + index;
+        const year = startYear + Math.floor(monthIndex / 12);
+        const month = (monthIndex % 12) + 1;
+        return output.raw.get(`${year}-${String(month).padStart(2, "0")}`)!;
+      });
+      const rawAverage = rawValues.reduce((sum, value) => sum + value, 0) / 12;
+      return (100 * rawAverage) / raw2025Average;
+    };
     expect(output.baseline).toBeCloseTo(raw2025Average);
-    expect(output.comparison.get("2017-12")).toBeCloseTo(92.8589284226, 8);
-    expect(output.comparison.get("2018-01")).toBeCloseTo(92.9755853679, 8);
+    expect(output.comparison.get("2017-12")).toBeCloseTo(raw12MonthIndex(2017, 1), 8);
+    expect(output.comparison.get("2018-01")).toBeCloseTo(raw12MonthIndex(2017, 2), 8);
     expect(output.comparison.get("2025-12")).toBeCloseTo(
       (100 * output.movingAverage.get("2025-12")!) / output.baseline!,
     );

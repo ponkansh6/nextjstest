@@ -27,33 +27,73 @@ long series because it has a different definition. For future refreshes, take
 each latest period from the corresponding metadata and confirm it against the
 published CSV before updating this table.
 
-## Refreshing e-Stat snapshots
+## e-Stat の週次点検と更新
 
-For a routine refresh, check the discovered data and review the report before
-publishing:
+週1回を目安に公式の公表予定と更新情報を確認し、同じ周期で `--check` を実行する。
+対象の公表後と訂正告知後は随時確認する。予定日は公表見込みで、データの収録期間とは
+異なる。予定日に取得できない場合は、翌営業日を目安に再確認する。
+
+- 全系列は公表予定と統計データの更新情報を確認する。[e-Stat 公表予定](https://www.e-stat.go.jp/release-calendar)、[更新情報](https://www.e-stat.go.jp/help/data-definition-information/update-information)
+- CPI は全国結果の公表時期と正誤情報を確認する。全国結果は原則として毎月19日を含む週の金曜に公表され、東京区部速報と全国結果で対象月が異なる。[CPI 公表時期](https://www.stat.go.jp/data/cpi/4-1.htm)、[CPI 概要と正誤情報](https://www.stat.go.jp/data/cpi/gaiyou.html)
+- CTI は月次結果と訂正告知を確認する。CTI マクロの遡及改定は月次、ミクロ季節調整値は毎年1月分の公表時に行われる。[総務省統計局 CTI](https://www.stat.go.jp/data/cti/index.html)、[CTI の概要](https://www.stat.go.jp/data/cti/index2.htm)、[CTI 正誤情報](https://www.stat.go.jp/data/seigo/cti/index.html)
+- 賃金長期系列と実数原表 snapshot は毎月勤労統計調査の対象であり、速報・確報と後日の訂正を確認する。[厚生労働省 毎月勤労統計調査](https://www.mhlw.go.jp/toukei/list/30-1.html)
+- 人口系列は労働力調査の「15歳以上人口（年齢階級（10歳階級）別）」月次表を取り込む。公表後の表差し替えや正誤情報を確認する。[労働力調査 主な結果](https://www.stat.go.jp/data/roudou/2.html)、[労働力調査 正誤情報](https://www.stat.go.jp/data/seigo/roudou/)
+
+点検では候補を取得して品質検証まで行う。
 
 ```sh
 pnpm data:refresh --check
+```
+
+実行には `ESTAT_APP_ID` が必要で、環境変数または `.env.local` から読み込む。
+CLI が出力する report path の JSON は、最初にトップレベルの `status` を確認する。
+`status: "validated"` なら、各 `sources[]` の `result`、`coverage`、`validation`、
+`revisionAudit`、`sourceCandidate`、トップレベルの `quality` と `outputDiffs` を見る。
+`outputDiffs[].status` は `unchanged`、
+`changed`、`added`、`removed`、`missing` または `not-evaluated` となる。
+`not-evaluated` は候補の評価を開始する前に失敗し、canonical と候補の比較が
+行われていない状態を示す。
+
+- `status: "validated"` で全 `outputDiffs[].status` が `unchanged` なら、
+  検証済みで公開対象に差分はない。
+- `status: "validated"` で差分があれば、coverage の期間・系列、品質検証、
+  改訂監査、候補表の同一性と差分を確認してから公開を判断する。
+- `status: "runtime-quality-suite-failed"` なら、`sources[].sourceCandidate.runtimeQualityDiagnostics`
+  の失敗テスト・ケースを確認し、関連する `revisionAudit` と公式の訂正情報を照合する。
+  この診断は失敗時に限り含まれる場合がある。
+- `actuals-same-period-revision-approval-required` は実数原表の同期間改訂を示す。
+  `monthly-labor-actuals` の `coverage.start` と
+  `revisionAudit.actualsSnapshot.approval.sourceSha256` を確認し、確報 workbook と
+  既存 snapshot の値を照合する。改訂を確認して承認する場合は、report の期間と
+  SHA-256 をそのまま使う。
+- それ以外の `status` は取得または検証失敗として扱う。report のトップレベル
+  `errorCode` と CLI の標準エラーに表示された失敗コード・report path を確認する。
+  取得・検証に失敗した場合は公開判断を保留する。
+
+e-Stat API の `getStatsList` には `updatedDate` 検索条件がある。現行 CLI は CPI
+候補検索でこの条件を指定せず、候補一覧を検索して期間、系列、履歴改訂を検査する。
+CTI・賃金・労働力調査・実数原表は公式ファイルやカタログを取得し、取得データを
+品質検証する。[e-Stat API FAQ](https://www.e-stat.go.jp/api/api-dev/faq)
+
+公開する場合は通常の refresh を再実行する。候補を取り直して検証するため、
+直前の `--check` と候補が異なる場合は report の差分を改めて確認する。
+
+```sh
 pnpm data:refresh
 ```
 
-If the check stops with `actuals-same-period-revision-approval-required`, inspect
-the report path printed by the command. Under the `monthly-labor-actuals`
-source, verify `coverage.start` and
-`revisionAudit.actualsSnapshot.approval.sourceSha256` against the confirmed workbook and
-the existing snapshot. Only when the same-period value changes are verified
-and accepted, explicitly approve that exact period and workbook SHA-256 during
-publish:
+公開 run の report で `status` が `published` または `unchanged` であること、
+各 source の coverage・改訂監査・品質結果を確認する。`outputsPublished` は公開した
+managed output の path 一覧を示し、`unchanged` では空配列になる。
+実数原表の同期間改訂を承認する場合は、確認した期間と workbook SHA-256 を指定する。
 
 ```sh
-period="replace-with-YYYY-MM"
-workbook_sha256="replace-with-64-lowercase-hex-characters"
-pnpm data:refresh "--approve-actuals-revision=${period}@${workbook_sha256}"
+pnpm data:refresh "--approve-actuals-revision=YYYY-MM@<64桁の小文字SHA-256>"
 ```
 
-The approval must match both values from the reviewed report and is only valid
-for that publish. Do not combine it with `--check`; a new period does not need
-same-period revision approval.
+この承認は通常の公開 run に限り有効で、`--check` とは併用しない。新しい期間の
+追加には同期間改訂の承認は不要。公開後、CSV と metadata の対象期間・値を照合して
+coverage 表を更新し、内容を確認してから手動で commit する。
 
 ## Adding a required refresh source
 
