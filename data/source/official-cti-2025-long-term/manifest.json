@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-11-26T22:14:19.300Z",
+  "generatedAt": "2026-12-09T04:56:57.385Z",
   "files": [
     {
       "statInfId": "000040499070",
@@ -8,9 +8,9 @@
       "rawFile": "000040499070.raw",
       "normalizedFile": "000040499070.normalized.csv",
       "metadataFile": "000040499070.metadata.json",
-      "rawSha256": "d0aadff9044d185a59c20f7113aec06926b44732c96fc3308210709914c337c7",
-      "normalizedSha256": "b6e80b1fd6c73358da5f459bb7d686d749c50da7e18b671c686de1511f9222d4",
-      "metadataSha256": "2dca0e109ba54849e095c5a1254c30eaa88cfcdf2c40b7955a501f4c2657d1f9"
+      "rawSha256": "b072e66dc56d6f843b3db8cc48eb15644a0bdaf1542c62dffcc8281279b5eb6d",
+      "normalizedSha256": "e3b2d2374b0f74d93e96743ee015c57c994f2b48737f7d3d6f415498d9d504ed",
+      "metadataSha256": "0647cb1fd8e8be6e75b95de36a7e1e0f5deccff3811deeb84fd4689e0f9b7d8c"
     },
     {
       "statInfId": "000040499082",
@@ -18,9 +18,9 @@
       "rawFile": "000040499082.raw",
       "normalizedFile": "000040499082.normalized.csv",
       "metadataFile": "000040499082.metadata.json",
-      "rawSha256": "e3dbfbd36ce6029741d19007e03fc7d38e2f2e3e6b40127ef085d39551d5dfbd",
-      "normalizedSha256": "21b3d4dd32a69265d5a9c6acec6c9d4ee1f52bb1f946a97d2316682ee1392051",
-      "metadataSha256": "1f2b3eb986f6bfcaf26853148e02b6c9984ed4b34a6ba34fccdad4c9d3c062f2"
+      "rawSha256": "ffd612f3de24941e67aa64119bcbf73fab5f50447c2505473d1b5e0ded165d0e",
+      "normalizedSha256": "729e2750d374ab5d8c16f250ebbd2626124fdf4d29466b72c9a68db74600ca15",
+      "metadataSha256": "ce337024e36f7a54baae12a73f7c255642abde80bf4c6e2d86f9676f58fbea15"
     },
     {
       "statInfId": "000040499028",
@@ -28,9 +28,9 @@
       "rawFile": "000040499028.raw",
       "normalizedFile": "000040499028.normalized.csv",
       "metadataFile": "000040499028.metadata.json",
-      "rawSha256": "1379c7aa2b67d41db17867c6e1146338f935a526ce6a2b367a9ea3be42ac7883",
-      "normalizedSha256": "dbed983d2b69986b12e2a7178afdae29fb1acd2da0cb9f7f8ffdfe7881c61d41",
-      "metadataSha256": "cab2cd48866a8596b8a78dce969d478374ba5e9c5a2b43429ab77bc7b82d4193"
+      "rawSha256": "0f2fd9bd359f3c1159c9d83e9443b648ab7431d8eefae024e144212fb54db064",
+      "normalizedSha256": "edfd7754c124326a6dc99ad5f688041acd7c2670163d3cacc8bc615fcc2e43a9",
+      "metadataSha256": "ef476f83117008ada60bc744b4f0437771100390d51ed9c25e0895db073c323d"
     }
   ],
   "derivedFiles": [
@@ -40,77 +40,402 @@
       "sourceIdentities": [
         {
           "statInfId": "000040499070",
-          "sourceSha256": "d0aadff9044d185a59c20f7113aec06926b44732c96fc3308210709914c337c7"
+          "sourceSha256": "b072e66dc56d6f843b3db8cc48eb15644a0bdaf1542c62dffcc8281279b5eb6d"
         },
         {
           "statInfId": "000040499082",
-          "sourceSha256": "e3dbfbd36ce6029741d19007e03fc7d38e2f2e3e6b40127ef085d39551d5dfbd"
+          "sourceSha256": "ffd612f3de24941e67aa64119bcbf73fab5f50447c2505473d1b5e0ded165d0e"
         },
         {
           "statInfId": "000040499028",
-          "sourceSha256": "1379c7aa2b67d41db17867c6e1146338f935a526ce6a2b367a9ea3be42ac7883"
+          "sourceSha256": "0f2fd9bd359f3c1159c9d83e9443b648ab7431d8eefae024e144212fb54db064"
         }
       ]
     },
     {
       "file": "representative-snapshot.csv",
-      "sha256": "fcda123c6e97df0941094afb2170d75f948e93bfa35f9987bf4156f1499d94af",
+      "sha256": "adcdb2e777ff27a3b455fb66bcf3dc86a5fd2bc0a8c55619f0412d7e55903fe3",
       "sourceIdentities": [
         {
           "statInfId": "000040499070",
-          "sourceSha256": "d0aadff9044d185a59c20f7113aec06926b44732c96fc3308210709914c337c7"
+          "sourceSha256": "b072e66dc56d6f843b3db8cc48eb15644a0bdaf1542c62dffcc8281279b5eb6d"
         },
         {
           "statInfId": "000040499082",
-          "sourceSha256": "e3dbfbd36ce6029741d19007e03fc7d38e2f2e3e6b40127ef085d39551d5dfbd"
+          "sourceSha256": "ffd612f3de24941e67aa64119bcbf73fab5f50447c2505473d1b5e0ded165d0e"
         },
         {
           "statInfId": "000040499028",
-          "sourceSha256": "1379c7aa2b67d41db17867c6e1146338f935a526ce6a2b367a9ea3be42ac7883"
+          "sourceSha256": "0f2fd9bd359f3c1159c9d83e9443b648ab7431d8eefae024e144212fb54db064"
         }
       ]
     }
   ],
   "revisionAudit": {
     "000040499070": {
-      "changedObservationCount": 0,
-      "changedValueCount": 0,
-      "changedSample": [],
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "previousSha256": "f1fb03c7923d2fb46d3061cad6a6a0f662c2b89ecf898360c571e20c34f8b42c",
-      "sourceSha256": "d0aadff9044d185a59c20f7113aec06926b44732c96fc3308210709914c337c7"
+      "changedObservationCount": 315,
+      "changedValueCount": 315,
+      "changedSample": [
+        {
+          "seriesIndex": 1,
+          "month": "2025-01",
+          "before": 96.7,
+          "after": 96.6
+        },
+        {
+          "seriesIndex": 2,
+          "month": "2025-01",
+          "before": 27.2,
+          "after": 26.9
+        },
+        {
+          "seriesIndex": 3,
+          "month": "2025-01",
+          "before": 5.8,
+          "after": 5.5
+        },
+        {
+          "seriesIndex": 4,
+          "month": "2025-01",
+          "before": 9.1,
+          "after": 9
+        },
+        {
+          "seriesIndex": 5,
+          "month": "2025-01",
+          "before": 3.6,
+          "after": 3.7
+        },
+        {
+          "seriesIndex": 8,
+          "month": "2025-01",
+          "before": 15,
+          "after": 15.8
+        },
+        {
+          "seriesIndex": 9,
+          "month": "2025-01",
+          "before": 3.2,
+          "after": 2.9
+        },
+        {
+          "seriesIndex": 10,
+          "month": "2025-01",
+          "before": 8.9,
+          "after": 9
+        },
+        {
+          "seriesIndex": 11,
+          "month": "2025-01",
+          "before": 15.8,
+          "after": 15.7
+        },
+        {
+          "seriesIndex": 12,
+          "month": "2025-01",
+          "before": 97.5,
+          "after": 97.4
+        }
+      ],
+      "sha256": "04ad8b6b83517c9e626fa17fa1bff249737d65c5085388e4c01505af6cab959e",
+      "previousSha256": "d0aadff9044d185a59c20f7113aec06926b44732c96fc3308210709914c337c7",
+      "sourceSha256": "b072e66dc56d6f843b3db8cc48eb15644a0bdaf1542c62dffcc8281279b5eb6d"
     },
     "000040499082": {
-      "changedObservationCount": 0,
-      "changedValueCount": 0,
-      "changedSample": [],
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "previousSha256": "0d98b71f8b3192331f822d907eb15327879d8ec52a5e9a450fc923c0f81ff2b9",
-      "sourceSha256": "e3dbfbd36ce6029741d19007e03fc7d38e2f2e3e6b40127ef085d39551d5dfbd"
+      "changedObservationCount": 580,
+      "changedValueCount": 580,
+      "changedSample": [
+        {
+          "seriesIndex": 19,
+          "month": "2005-03",
+          "before": 16.1,
+          "after": 16
+        },
+        {
+          "seriesIndex": 8,
+          "month": "2005-04",
+          "before": 15.2,
+          "after": 15.3
+        },
+        {
+          "seriesIndex": 12,
+          "month": "2005-04",
+          "before": 121.1,
+          "after": 121
+        },
+        {
+          "seriesIndex": 8,
+          "month": "2005-05",
+          "before": 15.5,
+          "after": 15.6
+        },
+        {
+          "seriesIndex": 12,
+          "month": "2005-05",
+          "before": 121.7,
+          "after": 121.6
+        },
+        {
+          "seriesIndex": 1,
+          "month": "2005-06",
+          "before": 99.7,
+          "after": 99.8
+        },
+        {
+          "seriesIndex": 8,
+          "month": "2005-07",
+          "before": 13.7,
+          "after": 13.8
+        },
+        {
+          "seriesIndex": 8,
+          "month": "2005-10",
+          "before": 16.1,
+          "after": 16
+        },
+        {
+          "seriesIndex": 12,
+          "month": "2005-11",
+          "before": 120.3,
+          "after": 120.2
+        },
+        {
+          "seriesIndex": 19,
+          "month": "2006-03",
+          "before": 15.1,
+          "after": 15
+        }
+      ],
+      "sha256": "741202b73c2b7b93cb7f9ff5945b693147266c992cf1316b3b175ddd867d5cbc",
+      "previousSha256": "e3dbfbd36ce6029741d19007e03fc7d38e2f2e3e6b40127ef085d39551d5dfbd",
+      "sourceSha256": "ffd612f3de24941e67aa64119bcbf73fab5f50447c2505473d1b5e0ded165d0e"
     },
     "000040499028": {
-      "changedObservationCount": 0,
-      "changedValueCount": 0,
-      "changedSample": [],
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "previousSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
-      "sourceSha256": "1379c7aa2b67d41db17867c6e1146338f935a526ce6a2b367a9ea3be42ac7883"
+      "changedObservationCount": 283,
+      "changedValueCount": 283,
+      "changedSample": [
+        {
+          "seriesIndex": 1,
+          "month": "2025-01",
+          "before": 97.9,
+          "after": 97.8
+        },
+        {
+          "seriesIndex": 2,
+          "month": "2025-01",
+          "before": 26.6,
+          "after": 26.4
+        },
+        {
+          "seriesIndex": 3,
+          "month": "2025-01",
+          "before": 7.2,
+          "after": 7
+        },
+        {
+          "seriesIndex": 4,
+          "month": "2025-01",
+          "before": 9.1,
+          "after": 9
+        },
+        {
+          "seriesIndex": 5,
+          "month": "2025-01",
+          "before": 3.5,
+          "after": 3.6
+        },
+        {
+          "seriesIndex": 8,
+          "month": "2025-01",
+          "before": 14.8,
+          "after": 15.5
+        },
+        {
+          "seriesIndex": 9,
+          "month": "2025-01",
+          "before": 2.5,
+          "after": 2.2
+        },
+        {
+          "seriesIndex": 10,
+          "month": "2025-01",
+          "before": 9.6,
+          "after": 9.7
+        },
+        {
+          "seriesIndex": 11,
+          "month": "2025-01",
+          "before": 16.6,
+          "after": 16.5
+        },
+        {
+          "seriesIndex": 12,
+          "month": "2025-01",
+          "before": 98.7,
+          "after": 98.6
+        }
+      ],
+      "sha256": "0aff5e03af3d17e93423c6cb3377add04a8ddad31857676f6580726f61455654",
+      "previousSha256": "1379c7aa2b67d41db17867c6e1146338f935a526ce6a2b367a9ea3be42ac7883",
+      "sourceSha256": "0f2fd9bd359f3c1159c9d83e9443b648ab7431d8eefae024e144212fb54db064"
     },
     "000040499069": {
-      "changedObservationCount": 0,
-      "changedValueCount": 0,
-      "changedSample": [],
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "previousSha256": "7df9ce47c4b7545bd7366f0e6e2527509adfbe4ff381cc8e6d0ef50c63a44f67",
-      "sourceSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233"
+      "changedObservationCount": 462,
+      "changedValueCount": 462,
+      "changedSample": [
+        {
+          "month": "2025年1月",
+          "seriesIndex": 1,
+          "seriesName": "消費支出（名目）",
+          "before": 97.9965,
+          "after": 97.9777
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 2,
+          "seriesName": "食料（名目）",
+          "before": 26.6745,
+          "after": 26.4415
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 3,
+          "seriesName": "住居（名目）",
+          "before": 7.1488,
+          "after": 6.9689
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 4,
+          "seriesName": "光熱・水道（名目）",
+          "before": 9.1415,
+          "after": 9.0617
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 5,
+          "seriesName": "家具・家事用品（名目）",
+          "before": 3.537,
+          "after": 3.5663
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 6,
+          "seriesName": "被服及び履物（名目）",
+          "before": 3.2675,
+          "after": 3.2811
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 7,
+          "seriesName": "保健医療（名目）",
+          "before": 4.67,
+          "after": 4.6806
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 8,
+          "seriesName": "交通・通信（名目）",
+          "before": 14.8282,
+          "after": 15.4816
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 9,
+          "seriesName": "教育（名目）",
+          "before": 2.4755,
+          "after": 2.2462
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 10,
+          "seriesName": "教養娯楽（名目）",
+          "before": 9.6214,
+          "after": 9.7161
+        }
+      ],
+      "sha256": "4a9f0b586da8df9d932aee43dd36950f216927211d21952efcf94baac1ad4a00",
+      "previousSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233",
+      "sourceSha256": "34e6a8e9790bc832960d27bd443b15ffa252e8732626f691740f35796eff7efc"
     },
     "000040499087": {
-      "changedObservationCount": 0,
-      "changedValueCount": 0,
-      "changedSample": [],
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "previousSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
-      "sourceSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243"
+      "changedObservationCount": 462,
+      "changedValueCount": 462,
+      "changedSample": [
+        {
+          "month": "2025年1月",
+          "seriesIndex": 1,
+          "seriesName": "消費支出（名目）",
+          "before": 97.8718,
+          "after": 97.8474
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 2,
+          "seriesName": "食料（名目）",
+          "before": 26.6241,
+          "after": 26.3915
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 3,
+          "seriesName": "住居（名目）",
+          "before": 7.1603,
+          "after": 6.9789
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 4,
+          "seriesName": "光熱・水道（名目）",
+          "before": 9.1249,
+          "after": 9.0452
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 5,
+          "seriesName": "家具・家事用品（名目）",
+          "before": 3.5311,
+          "after": 3.5604
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 6,
+          "seriesName": "被服及び履物（名目）",
+          "before": 3.2634,
+          "after": 3.2775
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 7,
+          "seriesName": "保健医療（名目）",
+          "before": 4.6637,
+          "after": 4.674
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 8,
+          "seriesName": "交通・通信（名目）",
+          "before": 14.809,
+          "after": 15.4599
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 9,
+          "seriesName": "教育（名目）",
+          "before": 2.4674,
+          "after": 2.2366
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 10,
+          "seriesName": "教養娯楽（名目）",
+          "before": 9.6106,
+          "after": 9.7051
+        }
+      ],
+      "sha256": "c97b607f8789c82eaaf2a33e22ca82fbf4dab2d1b6e80cb1740e70dbfe7f0b7e",
+      "previousSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243",
+      "sourceSha256": "0f2fd9bd359f3c1159c9d83e9443b648ab7431d8eefae024e144212fb54db064"
     }
   }
 }

@@ -6,18 +6,18 @@
   "unit": "指数",
   "statInfId": "000040499028",
   "logicalSourceStatInfId": "000040499028",
-  "legacyStatInfId": "000040525915",
+  "legacyStatInfId": "000040543077",
   "sourceIdentity": {
     "kind": "estat-catalog-resource",
     "logicalSourceStatInfId": "000040499028",
-    "catalogResourceId": "000011029936",
-    "legacyStatInfId": "000040525915",
-    "downloadUrlHash": "095de8eac810c016ddcb1a36bdc0c3ebb7a7a5da50c21608554d0b96d0c21a8a",
-    "title": "2025年基準消費動向指数_統計表_月次_2026年9月",
+    "catalogResourceId": "000011057667",
+    "legacyStatInfId": "000040543077",
+    "downloadUrlHash": "079bd427d2d03b6096af72a5fa774f1e0770b6b1ad6b6cf1ad6e5086dba1cf09",
+    "title": "2025年基準消費動向指数_統計表_月次_2026年10月",
     "resourceTitle": "世帯消費動向指数_2-1-1_調整系列 分布調整値（原数値）_総世帯、総世帯のうち勤労者世帯",
     "format": "XLSX",
-    "releaseDate": "2026-11-10",
-    "lastModifiedDate": "2026-11-10",
+    "releaseDate": "2026-12-08",
+    "lastModifiedDate": "2026-12-08",
     "identityMarkers": {
       "table": [
         "調整系列 分布調整値（原数値）"
@@ -43,17 +43,17 @@
   "requestedStart": "2017-01",
   "availabilityStart": "2017-01",
   "retrieval": {
-    "retrievedAt": "2026-11-26T22:14:19.300Z",
+    "retrievedAt": "2026-12-09T04:56:57.385Z",
     "updatedAt": null
   },
-  "downloadUrlHash": "095de8eac810c016ddcb1a36bdc0c3ebb7a7a5da50c21608554d0b96d0c21a8a",
+  "downloadUrlHash": "079bd427d2d03b6096af72a5fa774f1e0770b6b1ad6b6cf1ad6e5086dba1cf09",
   "officialUrl": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000040499028",
   "encoding": "binary/official",
   "rawFile": "000040499028.raw",
   "normalizedFile": "000040499028.normalized.csv",
   "metadataFile": "000040499028.metadata.json",
-  "rawBytes": 202963,
-  "normalizedBytes": 199965,
+  "rawBytes": 203825,
+  "normalizedBytes": 201660,
   "parserVersion": "xlsx-0.20.3",
   "transformVersion": "cti-basic-2025-long-term-v2",
   "sourceHeaders": {
@@ -61,10 +61,10 @@
     "contentDisposition": null,
     "lastModified": null
   },
-  "rawSha256": "1379c7aa2b67d41db17867c6e1146338f935a526ce6a2b367a9ea3be42ac7883",
-  "normalizedSha256": "dbed983d2b69986b12e2a7178afdae29fb1acd2da0cb9f7f8ffdfe7881c61d41",
-  "latestPublishedMonth": "2026-09",
-  "rowCount": 2574,
+  "rawSha256": "0f2fd9bd359f3c1159c9d83e9443b648ab7431d8eefae024e144212fb54db064",
+  "normalizedSha256": "edfd7754c124326a6dc99ad5f688041acd7c2670163d3cacc8bc615fcc2e43a9",
+  "latestPublishedMonth": "2026-10",
+  "rowCount": 2596,
   "seriesCount": 22,
   "series": [
     {
@@ -196,12 +196,73 @@
   },
   "revisionAudit": {
     "sourceId": "000040499028",
-    "overlapCount": 2552,
-    "changedObservationCount": 0,
-    "changedValueCount": 0,
-    "changedSample": [],
-    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "previousSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
-    "sourceSha256": "1379c7aa2b67d41db17867c6e1146338f935a526ce6a2b367a9ea3be42ac7883"
+    "overlapCount": 2574,
+    "changedObservationCount": 283,
+    "changedValueCount": 283,
+    "changedSample": [
+      {
+        "seriesIndex": 1,
+        "month": "2025-01",
+        "before": 97.9,
+        "after": 97.8
+      },
+      {
+        "seriesIndex": 2,
+        "month": "2025-01",
+        "before": 26.6,
+        "after": 26.4
+      },
+      {
+        "seriesIndex": 3,
+        "month": "2025-01",
+        "before": 7.2,
+        "after": 7
+      },
+      {
+        "seriesIndex": 4,
+        "month": "2025-01",
+        "before": 9.1,
+        "after": 9
+      },
+      {
+        "seriesIndex": 5,
+        "month": "2025-01",
+        "before": 3.5,
+        "after": 3.6
+      },
+      {
+        "seriesIndex": 8,
+        "month": "2025-01",
+        "before": 14.8,
+        "after": 15.5
+      },
+      {
+        "seriesIndex": 9,
+        "month": "2025-01",
+        "before": 2.5,
+        "after": 2.2
+      },
+      {
+        "seriesIndex": 10,
+        "month": "2025-01",
+        "before": 9.6,
+        "after": 9.7
+      },
+      {
+        "seriesIndex": 11,
+        "month": "2025-01",
+        "before": 16.6,
+        "after": 16.5
+      },
+      {
+        "seriesIndex": 12,
+        "month": "2025-01",
+        "before": 98.7,
+        "after": 98.6
+      }
+    ],
+    "sha256": "0aff5e03af3d17e93423c6cb3377add04a8ddad31857676f6580726f61455654",
+    "previousSha256": "1379c7aa2b67d41db17867c6e1146338f935a526ce6a2b367a9ea3be42ac7883",
+    "sourceSha256": "0f2fd9bd359f3c1159c9d83e9443b648ab7431d8eefae024e144212fb54db064"
   }
 }

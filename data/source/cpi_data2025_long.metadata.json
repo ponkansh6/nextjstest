@@ -27,8 +27,8 @@
     ]
   },
   "sourceFileUrl": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=1&statInfId=000040482945",
-  "artifactUpdatedAt": "2026-11-26",
-  "retrievedAt": "2026-11-26T22:13:57.462Z",
+  "artifactUpdatedAt": "2026-12-09",
+  "retrievedAt": "2026-12-09T04:56:30.460Z",
   "csvSha256": "f54a0e7c2086008df33b7c2cbd0f6407965e6f7673f9a41c153beb5142edfc24",
   "officialSeriesMapFile": "cpi-2025-series-map.csv",
   "officialSeriesMapSha256": "d60244de9f459fc9561cbbf91bc224a590fdddc5898ee7de3e73229aaf21b76e",
@@ -65,8 +65,8 @@
     "statistics": "消費者物価指数",
     "cycle": "-",
     "surveyDate": "0",
-    "updatedDate": "2026-11-26",
-    "openDate": "2026-11-20",
+    "updatedDate": "2026-11-27",
+    "openDate": "2026-11-27",
     "unit": "2025年=100",
     "unitEvidence": "historical-overlap-plus-2025-base-year",
     "classification": "nationwide index; tab 1; 78 cat01 series",
@@ -124,22 +124,22 @@
     "count": 0,
     "samples": [],
     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-    "comparedValueCount": 53118,
+    "comparedValueCount": 53196,
     "startMonth": "197001",
-    "endMonth": "202609"
+    "endMonth": "202610"
   },
   "valueIdentityEvidence": {
-    "comparedValueCount": 53118,
+    "comparedValueCount": 53196,
     "startMonth": "197001",
-    "endMonth": "202609",
+    "endMonth": "202610",
     "mismatchCount": 0
   },
   "sourceCandidate": {
     "candidateCount": 1,
     "statsDataId": "0004052037",
     "title": "消費者物価指数（2025年基準）",
-    "updatedDate": "2026-11-26",
-    "openDate": "2026-11-20",
+    "updatedDate": "2026-11-27",
+    "openDate": "2026-11-27",
     "fileCandidate": {
       "identityStatInfId": "000040482945",
       "catalogResourceId": "000011037075",

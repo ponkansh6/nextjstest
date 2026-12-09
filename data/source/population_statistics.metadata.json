@@ -21,16 +21,16 @@
   "baselineDefinition": "not-applicable",
   "lastFetchedSource": {
     "sourceUrl": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000031831366",
-    "sha256": "57e67acaa3bc795f6fbeb4e534d9802a4654afce841f539d610983f3c84e54e7",
-    "fileSizeBytes": 162553,
+    "sha256": "520fcb5383ca9603a4762d5fed70932fed40a9c04687e555f4b4b30610f2249d",
+    "fileSizeBytes": 162504,
     "contentType": "application/octet-stream",
-    "retrievedAt": "2026-11-08T15:26:57.527Z"
+    "retrievedAt": "2026-12-09T04:57:04.399Z"
   },
-  "resultSha256": "74a3e86fa27cce96c890df04ae5a049a3403618544b549e390b58e082f91161a",
+  "resultSha256": "a6611466e1e3c765e08ea9656c56d77bf53a237140f7e20155a9417c95c5524a",
   "period": {
     "start": "2004-01",
-    "end": "2026-09",
-    "monthlyRows": 273
+    "end": "2026-10",
+    "monthlyRows": 274
   },
   "baselineEvidence": {
     "sha256": "6a52583bc331d50d5cfb314b7ce7b5c6c0e6162861cd9f7eec7efb45207cc6d0",
@@ -44,8 +44,8 @@
     "changedObservationCount": 0,
     "changedSample": [],
     "previousSha256": "57e67acaa3bc795f6fbeb4e534d9802a4654afce841f539d610983f3c84e54e7",
-    "currentSha256": "57e67acaa3bc795f6fbeb4e534d9802a4654afce841f539d610983f3c84e54e7",
-    "previousRetrievedAt": "2026-11-08T07:14:54.252Z",
-    "retrievedAt": "2026-11-08T15:26:57.527Z"
+    "currentSha256": "520fcb5383ca9603a4762d5fed70932fed40a9c04687e555f4b4b30610f2249d",
+    "previousRetrievedAt": "2026-11-08T15:26:57.527Z",
+    "retrievedAt": "2026-12-09T04:57:04.399Z"
   }
 }

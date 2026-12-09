@@ -26,9 +26,9 @@
     "end": "2026-09",
     "monthlyRows": 441
   },
-  "retrievedAt": "2026-11-26T22:14:24.471Z",
+  "retrievedAt": "2026-12-09T04:57:03.923Z",
   "revisionAudit": {
-    "overlapCount": 440,
+    "overlapCount": 441,
     "annualOverlapCount": 36,
     "changedValueCount": 0,
     "changedSample": [],
@@ -48,7 +48,7 @@
     },
     "correctedOutput": "employment_indices.csv",
     "preservedPreMigrationMonthlyRows": 438,
-    "verifiedPartTimeOverlapRows": 440,
-    "verifiedEmploymentOverlapRows": 440
+    "verifiedPartTimeOverlapRows": 441,
+    "verifiedEmploymentOverlapRows": 441
   }
 }

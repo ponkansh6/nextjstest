@@ -6,14 +6,14 @@
   "sourceIdentity": {
     "kind": "estat-catalog-resource",
     "logicalSourceStatInfId": "000040499069",
-    "catalogResourceId": "000011030138",
+    "catalogResourceId": "000011057419",
     "legacyStatInfId": "000040499069",
     "downloadUrlHash": "ffeb37eb3693fbe998a4ade14b59b6d76380c87ac51b66d6b2bb7a794a7b8d6d",
     "title": "2025年基準消費動向指数_最新結果_2026年",
     "resourceTitle": "世帯消費動向指数_1-1-1_基本系列（原数値）_総世帯、総世帯のうち勤労者世帯",
     "format": "XLSX",
-    "releaseDate": "2026-11-10",
-    "lastModifiedDate": "2026-11-10",
+    "releaseDate": "2026-12-08",
+    "lastModifiedDate": "2026-12-08",
     "identityMarkers": {
       "table": [
         "基本系列（原数値）"
@@ -27,25 +27,96 @@
       ]
     }
   },
-  "retrievedAt": "2026-11-26",
+  "retrievedAt": "2026-12-09",
   "sourceFile": "official-cti-2025/cti-basic-000040499069.xlsx",
-  "sourceFileSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233",
-  "csvSha256": "c6c1f7e8e61b80b6ae688a659816885fc6a2ec0913e135cbcdfc98ebea173bd2",
+  "sourceFileSha256": "34e6a8e9790bc832960d27bd443b15ffa252e8732626f691740f35796eff7efc",
+  "csvSha256": "1a682011ce17aaed9fa98d0c7134d34bd82e641c8a4083aaa70ff7232e92073a",
   "officialSeriesMapFile": "cti-2025-series-map.csv",
   "officialSeriesMapSha256": "532f3cff75760acdcb6cf48b17170898f85ca3f738b71ff718e9e723f081ff0a",
   "officialSeriesSnapshotFile": "cti-2025-official-series.csv",
-  "officialSeriesSnapshotSha256": "5ec228c9231c5bdbe36de168ee792aaca36cf2089e8a014aa4c7ccd826ea4534",
+  "officialSeriesSnapshotSha256": "7b5674d5ab704891e2548ddba1f4f7d902d6d7bc3035116ddc3620d51bdc2ac1",
   "officialSeriesSnapshotSourceStatInfId": "000040499069",
-  "officialSeriesSnapshotSourceSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233",
+  "officialSeriesSnapshotSourceSha256": "34e6a8e9790bc832960d27bd443b15ffa252e8732626f691740f35796eff7efc",
   "revisionAudit": {
     "sourceId": "000040499069",
-    "overlapCount": 2552,
-    "changedObservationCount": 0,
-    "changedValueCount": 0,
-    "changedSample": [],
-    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "previousSha256": "7df9ce47c4b7545bd7366f0e6e2527509adfbe4ff381cc8e6d0ef50c63a44f67",
-    "sourceSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233"
+    "overlapCount": 2574,
+    "changedObservationCount": 462,
+    "changedValueCount": 462,
+    "changedSample": [
+      {
+        "month": "2025年1月",
+        "seriesIndex": 1,
+        "seriesName": "消費支出（名目）",
+        "before": 97.9965,
+        "after": 97.9777
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 2,
+        "seriesName": "食料（名目）",
+        "before": 26.6745,
+        "after": 26.4415
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 3,
+        "seriesName": "住居（名目）",
+        "before": 7.1488,
+        "after": 6.9689
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 4,
+        "seriesName": "光熱・水道（名目）",
+        "before": 9.1415,
+        "after": 9.0617
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 5,
+        "seriesName": "家具・家事用品（名目）",
+        "before": 3.537,
+        "after": 3.5663
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 6,
+        "seriesName": "被服及び履物（名目）",
+        "before": 3.2675,
+        "after": 3.2811
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 7,
+        "seriesName": "保健医療（名目）",
+        "before": 4.67,
+        "after": 4.6806
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 8,
+        "seriesName": "交通・通信（名目）",
+        "before": 14.8282,
+        "after": 15.4816
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 9,
+        "seriesName": "教育（名目）",
+        "before": 2.4755,
+        "after": 2.2462
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 10,
+        "seriesName": "教養娯楽（名目）",
+        "before": 9.6214,
+        "after": 9.7161
+      }
+    ],
+    "sha256": "4a9f0b586da8df9d932aee43dd36950f216927211d21952efcf94baac1ad4a00",
+    "previousSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233",
+    "sourceSha256": "34e6a8e9790bc832960d27bd443b15ffa252e8732626f691740f35796eff7efc"
   },
   "sourceBasis": "2025年消費支出平均月額=100の公式基本系列（原数値・総世帯）",
   "comparisonNormalization": "なし。cti_data2025.csvは公式指数値をそのまま保持する。",
@@ -63,8 +134,8 @@
   "valueType": "指数",
   "period": {
     "start": "2017年1月",
-    "end": "2026年9月",
-    "monthlyRows": 117
+    "end": "2026年10月",
+    "monthlyRows": 118
   },
   "extraction": "公式Excelの「総・月(原)」シートから、総世帯の月次指数列（時間軸コード・月・10大費目別の名目値/実質値）を列順・値表記を保持して抽出。"
 }

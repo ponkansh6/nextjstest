@@ -1,15 +1,15 @@
 {
-  "revision": "2026-11-26",
-  "retrievedAt": "2026-11-26T22:14:19.300Z",
+  "revision": "2026-12-09",
+  "retrievedAt": "2026-12-09T04:56:57.385Z",
   "sources": {
     "B": {
-      "catalogResourceId": "000011030138",
+      "catalogResourceId": "000011057419",
       "legacyStatInfId": "000040499069",
       "logicalSourceStatInfId": "000040499069",
       "downloadUrlHash": "ffeb37eb3693fbe998a4ade14b59b6d76380c87ac51b66d6b2bb7a794a7b8d6d",
       "sourceFormat": "xlsx",
-      "sourceSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233",
-      "artifactSha256": "55a150042766b4d3eecc75e5396f6561a90dceff3175654dde1215491ec1528b",
+      "sourceSha256": "34e6a8e9790bc832960d27bd443b15ffa252e8732626f691740f35796eff7efc",
+      "artifactSha256": "a5acff9ebc81166c563db765f87552122598c192f9a15d23ba7e2f470050582a",
       "rawRange": {
         "startYear": 2002,
         "endYear": 2025
@@ -18,13 +18,13 @@
       "missingValues": 0
     },
     "A": {
-      "catalogResourceId": "000011030156",
+      "catalogResourceId": "000011057877",
       "legacyStatInfId": "000040499087",
       "logicalSourceStatInfId": "000040499087",
       "downloadUrlHash": "a6f3b269245a45ae8dbe3677a985cd49ca44c52b45644aad80252443d06ad2ef",
       "sourceFormat": "xlsx",
-      "sourceSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243",
-      "artifactSha256": "e801206155bcf68c11c8fc8d71a7a327b9413097daf572d1e4794c9d5c67db8c",
+      "sourceSha256": "0f2fd9bd359f3c1159c9d83e9443b648ab7431d8eefae024e144212fb54db064",
+      "artifactSha256": "dcd69b4e1d989780b33ab0e429b5dfc9e64d8b26a66eda092dc4639799d3f440",
       "rawRange": {
         "startYear": 2017,
         "endYear": 2025
@@ -45,15 +45,15 @@
       "missingValues": 0
     },
     "quarterlyNominal": {
-      "catalogResourceId": "000011030156",
+      "catalogResourceId": "000011057877",
       "legacyStatInfId": "000040499087",
       "logicalSourceStatInfId": "000040499087",
       "downloadUrlHash": "a6f3b269245a45ae8dbe3677a985cd49ca44c52b45644aad80252443d06ad2ef",
       "sourceFormat": "xlsx",
       "sourceSheet": "総・四(原)",
-      "sourceSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243",
-      "artifactSha256": "1e61350bb340f4747d286e9d40ff250cb552a1a6fc7fc551da48b5f023f6dfd0",
-      "metadataSha256": "d2cd9378ab1b66643275db5e10ca5abcec67df1db639af73073e2ecfe1c18af1",
+      "sourceSha256": "0f2fd9bd359f3c1159c9d83e9443b648ab7431d8eefae024e144212fb54db064",
+      "artifactSha256": "bfa5535ead638648d5cc9796c6aaa6941b901781883618278b9d22283e636bf6",
+      "metadataSha256": "2a1c0bf090c796fca99995ac98fc1b8734f7ada9ef8d3534c891d1a2c38d2932",
       "rawRange": {
         "start": "2017Q1",
         "end": "2026Q3",
@@ -66,53 +66,378 @@
   "sourceRevisionAudit": {
     "000040499070": {
       "sourceId": "000040499070",
-      "overlapCount": 5720,
-      "changedObservationCount": 0,
-      "changedValueCount": 0,
-      "changedSample": [],
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "previousSha256": "f1fb03c7923d2fb46d3061cad6a6a0f662c2b89ecf898360c571e20c34f8b42c",
-      "sourceSha256": "d0aadff9044d185a59c20f7113aec06926b44732c96fc3308210709914c337c7"
+      "overlapCount": 5742,
+      "changedObservationCount": 315,
+      "changedValueCount": 315,
+      "changedSample": [
+        {
+          "seriesIndex": 1,
+          "month": "2025-01",
+          "before": 96.7,
+          "after": 96.6
+        },
+        {
+          "seriesIndex": 2,
+          "month": "2025-01",
+          "before": 27.2,
+          "after": 26.9
+        },
+        {
+          "seriesIndex": 3,
+          "month": "2025-01",
+          "before": 5.8,
+          "after": 5.5
+        },
+        {
+          "seriesIndex": 4,
+          "month": "2025-01",
+          "before": 9.1,
+          "after": 9
+        },
+        {
+          "seriesIndex": 5,
+          "month": "2025-01",
+          "before": 3.6,
+          "after": 3.7
+        },
+        {
+          "seriesIndex": 8,
+          "month": "2025-01",
+          "before": 15,
+          "after": 15.8
+        },
+        {
+          "seriesIndex": 9,
+          "month": "2025-01",
+          "before": 3.2,
+          "after": 2.9
+        },
+        {
+          "seriesIndex": 10,
+          "month": "2025-01",
+          "before": 8.9,
+          "after": 9
+        },
+        {
+          "seriesIndex": 11,
+          "month": "2025-01",
+          "before": 15.8,
+          "after": 15.7
+        },
+        {
+          "seriesIndex": 12,
+          "month": "2025-01",
+          "before": 97.5,
+          "after": 97.4
+        }
+      ],
+      "sha256": "04ad8b6b83517c9e626fa17fa1bff249737d65c5085388e4c01505af6cab959e",
+      "previousSha256": "d0aadff9044d185a59c20f7113aec06926b44732c96fc3308210709914c337c7",
+      "sourceSha256": "b072e66dc56d6f843b3db8cc48eb15644a0bdaf1542c62dffcc8281279b5eb6d"
     },
     "000040499082": {
       "sourceId": "000040499082",
-      "overlapCount": 5720,
-      "changedObservationCount": 0,
-      "changedValueCount": 0,
-      "changedSample": [],
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "previousSha256": "0d98b71f8b3192331f822d907eb15327879d8ec52a5e9a450fc923c0f81ff2b9",
-      "sourceSha256": "e3dbfbd36ce6029741d19007e03fc7d38e2f2e3e6b40127ef085d39551d5dfbd"
+      "overlapCount": 5742,
+      "changedObservationCount": 580,
+      "changedValueCount": 580,
+      "changedSample": [
+        {
+          "seriesIndex": 19,
+          "month": "2005-03",
+          "before": 16.1,
+          "after": 16
+        },
+        {
+          "seriesIndex": 8,
+          "month": "2005-04",
+          "before": 15.2,
+          "after": 15.3
+        },
+        {
+          "seriesIndex": 12,
+          "month": "2005-04",
+          "before": 121.1,
+          "after": 121
+        },
+        {
+          "seriesIndex": 8,
+          "month": "2005-05",
+          "before": 15.5,
+          "after": 15.6
+        },
+        {
+          "seriesIndex": 12,
+          "month": "2005-05",
+          "before": 121.7,
+          "after": 121.6
+        },
+        {
+          "seriesIndex": 1,
+          "month": "2005-06",
+          "before": 99.7,
+          "after": 99.8
+        },
+        {
+          "seriesIndex": 8,
+          "month": "2005-07",
+          "before": 13.7,
+          "after": 13.8
+        },
+        {
+          "seriesIndex": 8,
+          "month": "2005-10",
+          "before": 16.1,
+          "after": 16
+        },
+        {
+          "seriesIndex": 12,
+          "month": "2005-11",
+          "before": 120.3,
+          "after": 120.2
+        },
+        {
+          "seriesIndex": 19,
+          "month": "2006-03",
+          "before": 15.1,
+          "after": 15
+        }
+      ],
+      "sha256": "741202b73c2b7b93cb7f9ff5945b693147266c992cf1316b3b175ddd867d5cbc",
+      "previousSha256": "e3dbfbd36ce6029741d19007e03fc7d38e2f2e3e6b40127ef085d39551d5dfbd",
+      "sourceSha256": "ffd612f3de24941e67aa64119bcbf73fab5f50447c2505473d1b5e0ded165d0e"
     },
     "000040499028": {
       "sourceId": "000040499028",
-      "overlapCount": 2552,
-      "changedObservationCount": 0,
-      "changedValueCount": 0,
-      "changedSample": [],
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "previousSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
-      "sourceSha256": "1379c7aa2b67d41db17867c6e1146338f935a526ce6a2b367a9ea3be42ac7883"
+      "overlapCount": 2574,
+      "changedObservationCount": 283,
+      "changedValueCount": 283,
+      "changedSample": [
+        {
+          "seriesIndex": 1,
+          "month": "2025-01",
+          "before": 97.9,
+          "after": 97.8
+        },
+        {
+          "seriesIndex": 2,
+          "month": "2025-01",
+          "before": 26.6,
+          "after": 26.4
+        },
+        {
+          "seriesIndex": 3,
+          "month": "2025-01",
+          "before": 7.2,
+          "after": 7
+        },
+        {
+          "seriesIndex": 4,
+          "month": "2025-01",
+          "before": 9.1,
+          "after": 9
+        },
+        {
+          "seriesIndex": 5,
+          "month": "2025-01",
+          "before": 3.5,
+          "after": 3.6
+        },
+        {
+          "seriesIndex": 8,
+          "month": "2025-01",
+          "before": 14.8,
+          "after": 15.5
+        },
+        {
+          "seriesIndex": 9,
+          "month": "2025-01",
+          "before": 2.5,
+          "after": 2.2
+        },
+        {
+          "seriesIndex": 10,
+          "month": "2025-01",
+          "before": 9.6,
+          "after": 9.7
+        },
+        {
+          "seriesIndex": 11,
+          "month": "2025-01",
+          "before": 16.6,
+          "after": 16.5
+        },
+        {
+          "seriesIndex": 12,
+          "month": "2025-01",
+          "before": 98.7,
+          "after": 98.6
+        }
+      ],
+      "sha256": "0aff5e03af3d17e93423c6cb3377add04a8ddad31857676f6580726f61455654",
+      "previousSha256": "1379c7aa2b67d41db17867c6e1146338f935a526ce6a2b367a9ea3be42ac7883",
+      "sourceSha256": "0f2fd9bd359f3c1159c9d83e9443b648ab7431d8eefae024e144212fb54db064"
     },
     "000040499069": {
       "sourceId": "000040499069",
-      "overlapCount": 2552,
-      "changedObservationCount": 0,
-      "changedValueCount": 0,
-      "changedSample": [],
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "previousSha256": "7df9ce47c4b7545bd7366f0e6e2527509adfbe4ff381cc8e6d0ef50c63a44f67",
-      "sourceSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233"
+      "overlapCount": 2574,
+      "changedObservationCount": 462,
+      "changedValueCount": 462,
+      "changedSample": [
+        {
+          "month": "2025年1月",
+          "seriesIndex": 1,
+          "seriesName": "消費支出（名目）",
+          "before": 97.9965,
+          "after": 97.9777
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 2,
+          "seriesName": "食料（名目）",
+          "before": 26.6745,
+          "after": 26.4415
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 3,
+          "seriesName": "住居（名目）",
+          "before": 7.1488,
+          "after": 6.9689
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 4,
+          "seriesName": "光熱・水道（名目）",
+          "before": 9.1415,
+          "after": 9.0617
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 5,
+          "seriesName": "家具・家事用品（名目）",
+          "before": 3.537,
+          "after": 3.5663
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 6,
+          "seriesName": "被服及び履物（名目）",
+          "before": 3.2675,
+          "after": 3.2811
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 7,
+          "seriesName": "保健医療（名目）",
+          "before": 4.67,
+          "after": 4.6806
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 8,
+          "seriesName": "交通・通信（名目）",
+          "before": 14.8282,
+          "after": 15.4816
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 9,
+          "seriesName": "教育（名目）",
+          "before": 2.4755,
+          "after": 2.2462
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 10,
+          "seriesName": "教養娯楽（名目）",
+          "before": 9.6214,
+          "after": 9.7161
+        }
+      ],
+      "sha256": "4a9f0b586da8df9d932aee43dd36950f216927211d21952efcf94baac1ad4a00",
+      "previousSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233",
+      "sourceSha256": "34e6a8e9790bc832960d27bd443b15ffa252e8732626f691740f35796eff7efc"
     },
     "000040499087": {
       "sourceId": "000040499087",
-      "overlapCount": 2552,
-      "changedObservationCount": 0,
-      "changedValueCount": 0,
-      "changedSample": [],
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "previousSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
-      "sourceSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243"
+      "overlapCount": 2574,
+      "changedObservationCount": 462,
+      "changedValueCount": 462,
+      "changedSample": [
+        {
+          "month": "2025年1月",
+          "seriesIndex": 1,
+          "seriesName": "消費支出（名目）",
+          "before": 97.8718,
+          "after": 97.8474
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 2,
+          "seriesName": "食料（名目）",
+          "before": 26.6241,
+          "after": 26.3915
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 3,
+          "seriesName": "住居（名目）",
+          "before": 7.1603,
+          "after": 6.9789
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 4,
+          "seriesName": "光熱・水道（名目）",
+          "before": 9.1249,
+          "after": 9.0452
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 5,
+          "seriesName": "家具・家事用品（名目）",
+          "before": 3.5311,
+          "after": 3.5604
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 6,
+          "seriesName": "被服及び履物（名目）",
+          "before": 3.2634,
+          "after": 3.2775
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 7,
+          "seriesName": "保健医療（名目）",
+          "before": 4.6637,
+          "after": 4.674
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 8,
+          "seriesName": "交通・通信（名目）",
+          "before": 14.809,
+          "after": 15.4599
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 9,
+          "seriesName": "教育（名目）",
+          "before": 2.4674,
+          "after": 2.2366
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 10,
+          "seriesName": "教養娯楽（名目）",
+          "before": 9.6106,
+          "after": 9.7051
+        }
+      ],
+      "sha256": "c97b607f8789c82eaaf2a33e22ca82fbf4dab2d1b6e80cb1740e70dbfe7f0b7e",
+      "previousSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243",
+      "sourceSha256": "0f2fd9bd359f3c1159c9d83e9443b648ab7431d8eefae024e144212fb54db064"
     }
   },
   "validation": {

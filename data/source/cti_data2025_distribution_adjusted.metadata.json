@@ -6,14 +6,14 @@
   "sourceIdentity": {
     "kind": "estat-catalog-resource",
     "logicalSourceStatInfId": "000040499087",
-    "catalogResourceId": "000011030156",
+    "catalogResourceId": "000011057877",
     "legacyStatInfId": "000040499087",
     "downloadUrlHash": "a6f3b269245a45ae8dbe3677a985cd49ca44c52b45644aad80252443d06ad2ef",
     "title": "2025年基準消費動向指数_最新結果_2026年",
     "resourceTitle": "世帯消費動向指数_2-1-1_調整系列 分布調整値（原数値）_総世帯、総世帯のうち勤労者世帯",
     "format": "XLSX",
-    "releaseDate": "2026-11-10",
-    "lastModifiedDate": "2026-11-10",
+    "releaseDate": "2026-12-08",
+    "lastModifiedDate": "2026-12-08",
     "identityMarkers": {
       "table": [
         "調整系列 分布調整値（原数値）"
@@ -27,19 +27,90 @@
       ]
     }
   },
-  "retrievedAt": "2026-11-26",
+  "retrievedAt": "2026-12-09",
   "sourceFile": "official-cti-2025/cti-distribution-adjusted-000040499087.xlsx",
-  "sourceFileSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243",
-  "csvSha256": "dc37472290fa7bc68e9cb88b3d742b68306fd4f262cf698ea9ee7be49679a6f6",
+  "sourceFileSha256": "0f2fd9bd359f3c1159c9d83e9443b648ab7431d8eefae024e144212fb54db064",
+  "csvSha256": "f794cf47a26028bdb00fcf75f8a6047eccb937198839e93b106e7783ae57de6b",
   "revisionAudit": {
     "sourceId": "000040499087",
-    "overlapCount": 2552,
-    "changedObservationCount": 0,
-    "changedValueCount": 0,
-    "changedSample": [],
-    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-    "previousSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
-    "sourceSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243"
+    "overlapCount": 2574,
+    "changedObservationCount": 462,
+    "changedValueCount": 462,
+    "changedSample": [
+      {
+        "month": "2025年1月",
+        "seriesIndex": 1,
+        "seriesName": "消費支出（名目）",
+        "before": 97.8718,
+        "after": 97.8474
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 2,
+        "seriesName": "食料（名目）",
+        "before": 26.6241,
+        "after": 26.3915
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 3,
+        "seriesName": "住居（名目）",
+        "before": 7.1603,
+        "after": 6.9789
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 4,
+        "seriesName": "光熱・水道（名目）",
+        "before": 9.1249,
+        "after": 9.0452
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 5,
+        "seriesName": "家具・家事用品（名目）",
+        "before": 3.5311,
+        "after": 3.5604
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 6,
+        "seriesName": "被服及び履物（名目）",
+        "before": 3.2634,
+        "after": 3.2775
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 7,
+        "seriesName": "保健医療（名目）",
+        "before": 4.6637,
+        "after": 4.674
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 8,
+        "seriesName": "交通・通信（名目）",
+        "before": 14.809,
+        "after": 15.4599
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 9,
+        "seriesName": "教育（名目）",
+        "before": 2.4674,
+        "after": 2.2366
+      },
+      {
+        "month": "2025年1月",
+        "seriesIndex": 10,
+        "seriesName": "教養娯楽（名目）",
+        "before": 9.6106,
+        "after": 9.7051
+      }
+    ],
+    "sha256": "c97b607f8789c82eaaf2a33e22ca82fbf4dab2d1b6e80cb1740e70dbfe7f0b7e",
+    "previousSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243",
+    "sourceSha256": "0f2fd9bd359f3c1159c9d83e9443b648ab7431d8eefae024e144212fb54db064"
   },
   "seriesClassification": "調整系列・分布調整値（原数値）",
   "tableTitle": "10大費目別 世帯消費動向指数 分布調整値（原数値） 総世帯",
@@ -48,8 +119,8 @@
   "valueType": "指数",
   "period": {
     "start": "2017年1月",
-    "end": "2026年9月",
-    "monthlyRows": 117
+    "end": "2026年10月",
+    "monthlyRows": 118
   },
   "extraction": "公式Excelの「総・月(原)」シートから、総世帯の分布調整値の月次指数列（時間軸コード・月・10大費目別の名目値/実質値）を列順・値表記を保持して抽出。"
 }

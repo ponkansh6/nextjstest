@@ -1,7 +1,7 @@
 {
   "metadata": {
     "schemaVersion": "adjusted-cti-annual-v1",
-    "revision": "2026-11-26",
+    "revision": "2026-12-09",
     "statisticalCode": "00200567",
     "source": "総務省統計局 e-Stat CTI",
     "artifact": "B.json",
@@ -14,15 +14,15 @@
     "logicalSourceStatInfId": "000040499069",
     "sourceIdentity": {
       "kind": "estat-catalog-resource",
-      "catalogResourceId": "000011030138",
+      "catalogResourceId": "000011057419",
       "legacyStatInfId": "000040499069",
       "downloadUrlHash": "ffeb37eb3693fbe998a4ade14b59b6d76380c87ac51b66d6b2bb7a794a7b8d6d",
       "title": "2025年基準消費動向指数_最新結果_2026年",
       "format": "XLSX",
-      "releaseDate": "2026-11-10",
-      "lastModifiedDate": "2026-11-10"
+      "releaseDate": "2026-12-08",
+      "lastModifiedDate": "2026-12-08"
     },
-    "retrievedAt": "2026-11-26T22:14:19.300Z",
+    "retrievedAt": "2026-12-09T04:56:57.385Z",
     "baseYear": 2025,
     "unit": "指数",
     "valueType": "原数値（名目指数）",
@@ -38,18 +38,89 @@
     },
     "yearization": null,
     "missingRepresentation": "- は null。補完・補間なし。",
-    "sha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233",
-    "sourceSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233",
+    "sha256": "34e6a8e9790bc832960d27bd443b15ffa252e8732626f691740f35796eff7efc",
+    "sourceSha256": "34e6a8e9790bc832960d27bd443b15ffa252e8732626f691740f35796eff7efc",
     "sourceFormat": "xlsx",
     "sourceRevisionAudit": {
       "sourceId": "000040499069",
-      "overlapCount": 2552,
-      "changedObservationCount": 0,
-      "changedValueCount": 0,
-      "changedSample": [],
-      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
-      "previousSha256": "7df9ce47c4b7545bd7366f0e6e2527509adfbe4ff381cc8e6d0ef50c63a44f67",
-      "sourceSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233"
+      "overlapCount": 2574,
+      "changedObservationCount": 462,
+      "changedValueCount": 462,
+      "changedSample": [
+        {
+          "month": "2025年1月",
+          "seriesIndex": 1,
+          "seriesName": "消費支出（名目）",
+          "before": 97.9965,
+          "after": 97.9777
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 2,
+          "seriesName": "食料（名目）",
+          "before": 26.6745,
+          "after": 26.4415
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 3,
+          "seriesName": "住居（名目）",
+          "before": 7.1488,
+          "after": 6.9689
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 4,
+          "seriesName": "光熱・水道（名目）",
+          "before": 9.1415,
+          "after": 9.0617
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 5,
+          "seriesName": "家具・家事用品（名目）",
+          "before": 3.537,
+          "after": 3.5663
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 6,
+          "seriesName": "被服及び履物（名目）",
+          "before": 3.2675,
+          "after": 3.2811
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 7,
+          "seriesName": "保健医療（名目）",
+          "before": 4.67,
+          "after": 4.6806
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 8,
+          "seriesName": "交通・通信（名目）",
+          "before": 14.8282,
+          "after": 15.4816
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 9,
+          "seriesName": "教育（名目）",
+          "before": 2.4755,
+          "after": 2.2462
+        },
+        {
+          "month": "2025年1月",
+          "seriesIndex": 10,
+          "seriesName": "教養娯楽（名目）",
+          "before": 9.6214,
+          "after": 9.7161
+        }
+      ],
+      "sha256": "4a9f0b586da8df9d932aee43dd36950f216927211d21952efcf94baac1ad4a00",
+      "previousSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233",
+      "sourceSha256": "34e6a8e9790bc832960d27bd443b15ffa252e8732626f691740f35796eff7efc"
     }
   },
   "categoryOrder": [
@@ -414,13 +485,13 @@
       "year": 2025,
       "values": {
         "総合": 100,
-        "食料": 28.7,
+        "食料": 28.4,
         "住居": 7.7,
         "光熱・水道": 7.5,
-        "家具・家事用品": 4.1,
+        "家具・家事用品": 4.2,
         "被服及び履物": 3.2,
         "保健医療": 5,
-        "交通・通信": 15.6,
+        "交通・通信": 16.1,
         "教育": 3.2,
         "教養娯楽": 10.7
       }
