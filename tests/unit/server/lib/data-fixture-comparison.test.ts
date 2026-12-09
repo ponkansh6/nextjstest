@@ -42,6 +42,35 @@ const golden = JSON.parse(
 const cpiPaths = buildCpiFilePaths();
 const ctiPaths = buildCtiFilePaths();
 const actualFs = await vi.importActual<typeof import("node:fs")>("node:fs");
+const sourceRoot = path.resolve(process.cwd(), "data/source");
+const fixtureSourceRoot = path.join(
+  process.cwd(),
+  "tests/fixtures/loader-comparison/inputs/data/source",
+);
+
+function fixtureSourcePath(file: fs.PathOrFileDescriptor): string | null {
+  const absolutePath = path.resolve(String(file));
+  const relativePath = path.relative(sourceRoot, absolutePath);
+  if (
+    relativePath === "" ||
+    relativePath === ".." ||
+    relativePath.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(relativePath)
+  )
+    return null;
+  return path.join(fixtureSourceRoot, relativePath);
+}
+
+function useFixedSourceInputs() {
+  vi.mocked(fs.existsSync).mockImplementation((file) => {
+    const fixturePath = fixtureSourcePath(file);
+    return fixturePath ? actualFs.existsSync(fixturePath) : actualFs.existsSync(file);
+  });
+  vi.mocked(fs.readFileSync).mockImplementation((file, options) => {
+    const fixturePath = fixtureSourcePath(file);
+    return actualFs.readFileSync(fixturePath ?? file, options);
+  });
+}
 
 function blockFiles(...blocked: string[]) {
   vi.mocked(fs.existsSync).mockImplementation(
@@ -76,6 +105,7 @@ describe("loader fixture comparison gate", () => {
   });
 
   it("compares normal CPI and CTI data/status with independent golden values", async () => {
+    useFixedSourceInputs();
     const cpi = await observeLoader(loadCpiData, getCpiDataStatus);
     const cti = await observeLoader(loadCtiData, getCtiDataStatus);
     const cpiComparison = compareObservationToGolden(cpi, golden.cpi.observation);

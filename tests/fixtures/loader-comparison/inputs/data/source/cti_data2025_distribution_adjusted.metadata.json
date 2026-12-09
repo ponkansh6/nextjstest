@@ -1,0 +1,55 @@
+{
+  "status": "ready",
+  "baseYear": 2025,
+  "outputFile": "cti_data2025_distribution_adjusted.csv",
+  "statInfId": "000040499087",
+  "sourceIdentity": {
+    "kind": "estat-catalog-resource",
+    "logicalSourceStatInfId": "000040499087",
+    "catalogResourceId": "000011030156",
+    "legacyStatInfId": "000040499087",
+    "downloadUrlHash": "a6f3b269245a45ae8dbe3677a985cd49ca44c52b45644aad80252443d06ad2ef",
+    "title": "2025年基準消費動向指数_最新結果_2026年",
+    "resourceTitle": "世帯消費動向指数_2-1-1_調整系列 分布調整値（原数値）_総世帯、総世帯のうち勤労者世帯",
+    "format": "XLSX",
+    "releaseDate": "2026-11-10",
+    "lastModifiedDate": "2026-11-10",
+    "identityMarkers": {
+      "table": [
+        "調整系列 分布調整値（原数値）"
+      ],
+      "category": [
+        "世帯消費動向指数"
+      ],
+      "period": [],
+      "year": [
+        "2025"
+      ]
+    }
+  },
+  "retrievedAt": "2026-11-26",
+  "sourceFile": "official-cti-2025/cti-distribution-adjusted-000040499087.xlsx",
+  "sourceFileSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243",
+  "csvSha256": "dc37472290fa7bc68e9cb88b3d742b68306fd4f262cf698ea9ee7be49679a6f6",
+  "revisionAudit": {
+    "sourceId": "000040499087",
+    "overlapCount": 2552,
+    "changedObservationCount": 0,
+    "changedValueCount": 0,
+    "changedSample": [],
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "previousSha256": "5089bece9c815944df57d3f5552e5d7ae9f5ee1c2f091ae5246dbd0ac8be1c67",
+    "sourceSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243"
+  },
+  "seriesClassification": "調整系列・分布調整値（原数値）",
+  "tableTitle": "10大費目別 世帯消費動向指数 分布調整値（原数値） 総世帯",
+  "householdScope": "総世帯",
+  "frequency": "月次",
+  "valueType": "指数",
+  "period": {
+    "start": "2017年1月",
+    "end": "2026年9月",
+    "monthlyRows": 117
+  },
+  "extraction": "公式Excelの「総・月(原)」シートから、総世帯の分布調整値の月次指数列（時間軸コード・月・10大費目別の名目値/実質値）を列順・値表記を保持して抽出。"
+}

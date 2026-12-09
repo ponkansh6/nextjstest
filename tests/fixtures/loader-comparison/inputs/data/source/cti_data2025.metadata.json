@@ -1,0 +1,70 @@
+{
+  "status": "ready",
+  "baseYear": 2025,
+  "outputFile": "cti_data2025.csv",
+  "statInfId": "000040499069",
+  "sourceIdentity": {
+    "kind": "estat-catalog-resource",
+    "logicalSourceStatInfId": "000040499069",
+    "catalogResourceId": "000011030138",
+    "legacyStatInfId": "000040499069",
+    "downloadUrlHash": "ffeb37eb3693fbe998a4ade14b59b6d76380c87ac51b66d6b2bb7a794a7b8d6d",
+    "title": "2025年基準消費動向指数_最新結果_2026年",
+    "resourceTitle": "世帯消費動向指数_1-1-1_基本系列（原数値）_総世帯、総世帯のうち勤労者世帯",
+    "format": "XLSX",
+    "releaseDate": "2026-11-10",
+    "lastModifiedDate": "2026-11-10",
+    "identityMarkers": {
+      "table": [
+        "基本系列（原数値）"
+      ],
+      "category": [
+        "世帯消費動向指数"
+      ],
+      "period": [],
+      "year": [
+        "2025"
+      ]
+    }
+  },
+  "retrievedAt": "2026-11-26",
+  "sourceFile": "official-cti-2025/cti-basic-000040499069.xlsx",
+  "sourceFileSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233",
+  "csvSha256": "c6c1f7e8e61b80b6ae688a659816885fc6a2ec0913e135cbcdfc98ebea173bd2",
+  "officialSeriesMapFile": "cti-2025-series-map.csv",
+  "officialSeriesMapSha256": "532f3cff75760acdcb6cf48b17170898f85ca3f738b71ff718e9e723f081ff0a",
+  "officialSeriesSnapshotFile": "cti-2025-official-series.csv",
+  "officialSeriesSnapshotSha256": "5ec228c9231c5bdbe36de168ee792aaca36cf2089e8a014aa4c7ccd826ea4534",
+  "officialSeriesSnapshotSourceStatInfId": "000040499069",
+  "officialSeriesSnapshotSourceSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233",
+  "revisionAudit": {
+    "sourceId": "000040499069",
+    "overlapCount": 2552,
+    "changedObservationCount": 0,
+    "changedValueCount": 0,
+    "changedSample": [],
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "previousSha256": "7df9ce47c4b7545bd7366f0e6e2527509adfbe4ff381cc8e6d0ef50c63a44f67",
+    "sourceSha256": "a9ced0c57df9d7900e24a46147e1d32127f4950f704830ab9cda4127ead2b233"
+  },
+  "sourceBasis": "2025年消費支出平均月額=100の公式基本系列（原数値・総世帯）",
+  "comparisonNormalization": "なし。cti_data2025.csvは公式指数値をそのまま保持する。",
+  "officialSeriesSnapshot": {
+    "sourceSheet": "総・月(原)",
+    "tableCode": "00401",
+    "seriesCount": 22,
+    "representativeMonth": "2025年1月",
+    "identifier": "official_code is the official table code and column code joined as 00401-01 through 00401-22"
+  },
+  "seriesClassification": "基本系列（原数値）",
+  "tableTitle": "10大費目別 世帯消費動向指数（原数値） 総世帯",
+  "householdScope": "総世帯",
+  "frequency": "月次",
+  "valueType": "指数",
+  "period": {
+    "start": "2017年1月",
+    "end": "2026年9月",
+    "monthlyRows": 117
+  },
+  "extraction": "公式Excelの「総・月(原)」シートから、総世帯の月次指数列（時間軸コード・月・10大費目別の名目値/実質値）を列順・値表記を保持して抽出。"
+}

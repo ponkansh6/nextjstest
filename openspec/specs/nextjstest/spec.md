@@ -619,7 +619,7 @@ Static CSV files (not publicly served) stored in `data/source/`:
 - CTI 2025 pair validation also requires the eight selected artifacts: the main candidate CSV, series map, official snapshot, main metadata, distribution-adjusted CSV and metadata, and quarterly CSV and metadata. The quarterly checks additionally read `data/source/official-cti-2025/cti-distribution-adjusted-000040499087.xlsx` and `data/source/cti-adjusted/manifest.json` plus `A.json` to verify their declared identities and hashes.
 - `data/source/official-cti-2025-long-term/000040499070.normalized.csv` and `series-map.csv` — Plan37's official 2025-base monthly CTI basic-series input. The output line selects only nominal `series_index=1`, `official_series_code=1`, `消費支出（名目）`, for 二人以上の世帯 from 2005-01 through the published latest month. The seasonally adjusted artifact and nominal file's real series are not selected.
 - The annual GDP and Plan21 quarterly GDP CSVs, metadata, snapshots, and normalization files formerly listed here were retired: their values had no downstream consumer after the internal loader. They are not runtime inputs or refresh dependencies. Historical hash/audit records are not current source contracts.
-- `tests/fixtures/loader-comparison/golden.json` contains independent CPI and CTI observations for 2025年1月: CPI 総合 99.3 and CTI 名目 97.9965 / 実質 98.7868. Both statuses are valid for base year/pair 2025; their observation digests are `bf6f55d1e3613a8ac91359b73f2e8588f6749cd056c4f6800f8f2b3c1dd65ad0` and `bcacab9382f3d312cbfdb3ca2bd87b3cd4f170a6d14818dc34f6db60838c75a2` respectively.
+- `tests/fixtures/loader-comparison/golden.json` contains independent CPI and CTI observations for 2025年1月: CPI 総合 99.3 and CTI 名目 97.9965 / 実質 98.7868. Both statuses are valid for base year/pair 2025; their observation digests are `410bcd13ea71c6e05710671af8ce0c931998cab5c6f194e31c0ebd7ee326488c` and `a3ffcc498a6ec1e29acf25c3a0931c809092226522bee5a193067e24b47a3249` respectively. The gate reads its fixed source inputs from `tests/fixtures/loader-comparison/inputs/**`, separate from refreshable `data/source/` outputs; the golden anchors and digests remain an independent contract.
 - `data/source/cti_data.csv` / `cti_support_nominal.csv` / `cti_support_real.csv` — Historical 2020-base set removed from the repository; the runtime never resolves them. When a required 2025 CTI artifact is unavailable or invalid the loader returns unavailable with a machine-readable reason code instead of any 2020 selection.
 - CTI monthly observations are the source of truth for quarterly consumption completeness: from 2018Q1, all three normalized `YYYY年M月` records and every nominal/real consumption key must contain finite numeric values. A valid zero is retained; a missing or non-finite observation is not converted to zero.
 - `data/source/total_earning.csv` — Total earnings
@@ -978,10 +978,12 @@ is observed when that CSV read throws. `server/lib/data-loader/cpi.ts` maps the
 selected pair to the existing status shape and keeps invalid CTI data fail-closed
 with an empty array.
 
-The fixture-comparison gate is a test-only source contract. It compares loader
-observations and status/error observations independently; it does not add a
-runtime cache layer. Its cache result is explicitly `not-applicable: no runtime
-cache wrapper`.
+The fixture-comparison gate is a test-only source contract. It reads frozen
+inputs from `tests/fixtures/loader-comparison/inputs/**` and compares loader
+observations and status/error observations independently against
+`tests/fixtures/loader-comparison/golden.json`; it does not read refreshable
+canonical outputs or add a runtime cache layer. Its cache result is explicitly
+`not-applicable: no runtime cache wrapper`.
 
 Historical inactive route-helper flow: route command → `withIsolatedContext`
 → isolated `BrowserContext` → command-owned route work. It is not used by the
@@ -3708,7 +3710,9 @@ summary and annual rows are saved under
 - **WHEN** CPI adapterを単独実行できる条件が成立する、**THEN** 78系列の2025基準分類、API filter、unit、月次coverage、paging/件数、canonical CSV metadata hash、履歴overlapとrevisionを検査し、5成果物をallowlistどおりstagingへ出力する。
 - **WHEN** CTI adapterを単独実行できる条件が成立する、**THEN** file IDsと各表分類・期間・派生lineageを検査し、raw/normalized、snapshot/map、canonical monthly/distribution-adjusted、Plan39 A/B/L、quarterly、pinned 2004 inputs等の31成果物を契約どおりstagingへ出力する。pinned non-e-Stat bytesを取得・改変しない。
 - **WHEN** earnings sourceをparseして6系列を生成する、**THEN** 21列Windows-31J、`種別=指数`、TL/T/0を検査し、36件の `CY` 年次行と439件の月次行を正しく扱う。`CY` の年キーを `YYYYMM` として拒否せず、公式の年/半期/四半期値を月次平均から再計算して置き換えない。1990-01〜2026-06のcanonical 438か月値照合はその重複期間内での移行証拠として保持し、重複外期間や過去の分類コード遷移をまたぐ意味的同等性の証明には使わない。source全体coverageと6 mapped fieldsの開始時期は同一視せず、最新G1 check-onlyで選択行identity、coverage、mapped valuesと最新月をadapter validationで確認し、8 quality suites successを得た。employment indexへの移行後も旧パート比率438値を `part_time_worker_ratio.csv` に保つ。mapping/coverage/value検査に失敗したら6系列とmetadata 2件をpublishせず、他adapterのpartial resultsもpublishしない。人口workbookのidentity/schema不一致またはcoverage後退ならadapterが停止しcanonical成果物を保持する。identityを保つ公式revisionはprior verified observationsとの差分auditを作り、追加月と合わせて全履歴へ反映する。
-- **WHEN** adapter outputsが揃いstaged runtime quality validationを開始する、**THEN** runtime project/dependency/pinned input inventoryをhash検証し、canonical runtime data fallbackをdenyした隔離rootで所定のdata-quality suitesを全実行する。suite未実行・失敗・coverage不一致を品質合格と扱わない。
+- **WHEN** adapter outputsが揃いstaged runtime quality validationを開始する、**THEN** runtime project/dependency/pinned input inventoryをhash検証し、今回取得したcandidate outputsをcanonical runtime data fallbackなしの隔離rootで所定data-quality suitesにより全実行する。suite未実行・失敗・coverage不一致を品質合格と扱わない。
+- **WHEN** loader fixture-comparison gateがCPI/CTI loaderを検証する、**THEN** `tests/fixtures/loader-comparison/inputs/**` の固定snapshotを使い、`tests/fixtures/loader-comparison/golden.json` にある独立digestと代表anchorを照合する。mutableな `data/source/` をこのgateの入力元にせず、snapshotやgoldenはcandidate更新に合わせて自動生成・更新しない。
+- **WHEN** `--check` またはpublishがstaged runtime quality suitesを実行する、**THEN** 今回取得したCPI/CTI candidateを含む全managed outputsを検証し、loader fixture-comparisonの固定snapshotをcandidate dataの代用にしない。
 - **WHEN** staged runtime validationでpinned project fileのhash mismatchを検出する、**THEN** publishを停止し、許可されたproject-relative pathとexpected/candidate SHA-256をCLIとblocked reportに示し、`pnpm check:data-refresh-pins`で全pinを確認する手順を案内する。pinは自動更新しない。
 - **WHEN** API sourceを取得する、**THEN** paginationを最終ページまで処理し、HTTP/API業務status、応答形式、件数・継続性を検査する。file sourceではHTTPS配布を検査し、API用app IDを一律要求しない。
 - **WHEN** `--check` を実行する、**THEN** source取得・normalize・派生生成・staging検証と差分reportを行うがcanonicalファイルをpublishしない。未完了journalがあればcanonical recoveryを行わず `recovery-required` で停止する。 Check/publish `outputsChanged`はlegacy listとして全staged pathsを列挙し、変更判定は`outputDiffs`を使う。no-opでは`outputsChanged=[]`、46 output diffsはunchanged。
@@ -3960,7 +3964,7 @@ The quarterly server-side branch is `page.tsx` → `quarterlyProjection.ts`'s `l
 - Chart-info flow for NewGraph describes the current display transformations: the salary common factor comes from the 2025 average of the composite made from monthly regular/overtime wages and special-wage 12MA and is applied to each component's 12MA; CPI's 12MA uses a factor calculated from raw monthly CPI's 2025 calendar-year average, not from the 12MA; Plan49 `消費(総合)` is normalized to its 2025 monthly average before strict 12MA. Plan37's monthly source remains available for its monthly consumer.
 - The concrete client flow is `CpiChartSections → useChartTooltipProps → CustomTooltip`: category/registry metadata and period-specific `allowedKeys` are projected in `CpiChartSections`, forwarded by the existing controller, and used by `CustomTooltip` to complete missing payload rows. Hidden and CTI boundary-inapplicable keys are removed before detail rendering and totals.
 - Legend/rendering and tooltip collections use the same hidden-key registry projection even when data is unavailable: legends and comparison tooltips retain defined all-null CPI, salary, and `消費(総合)` series, while registered missing values render as `—`. Legacy `adv` does not alter this fixed projection; CTI normal/extension monthly entries remain internal.
-- The fixture comparison gate independently observes CPI and CTI loader data, status, and errors against the fixed golden digests. Its fixture contains no GDP observations or GDP source-artifact hashes.
+- The fixture comparison gate independently observes CPI and CTI loader data, status, and errors from frozen `tests/fixtures/loader-comparison/inputs/**` against the fixed golden digests and 2025年1月 anchors in `tests/fixtures/loader-comparison/golden.json`. Its fixture contains no GDP observations or GDP source-artifact hashes. Staged runtime quality validation separately runs against the current refresh candidate.
 - The gate's active source-validation paths fail closed for missing or malformed CPI/CTI 2025 inputs with mapped machine-readable reason codes and never select a 2020 pair. GDP input validation and projections are retired.
 - Consumption presentation state is client-side: hidden quarters, selected categories, and detail expansion control each chart without changing source-basis values, table values, or CSV values.
 - On mobile (≤768px), `SpendingBarChart` uses consumption-only layout options for margins, CPI-style axis ticks, typography, bar width/spacing, all-value tooltip/details, and safe-area-aware internal scrolling; the nominal legend is initially open and the real legend initially closed, and both remain user-toggleable native disclosures whose summaries report selected expense-item/quarter counts and filtering state without a separate 四半期 heading. The generic chart prop defaults to closed; callers may opt into an initially open state, which is captured once and not reapplied on rerender or viewport changes while mounted. The real chart may additionally show the linked nominal-section note when `linkedSectionId` is provided; the nominal chart omits it. Selected-quarter emphasis is not added. Shared tooltip/axis behavior is not changed for other charts.
@@ -4015,8 +4019,9 @@ Retired annual/quarterly GDP CSVs, metadata, snapshots, normalization records, l
   → NewGraph Plan49 comparison registry → graph/legend/tooltip/table/CSV
   (independent from Plan38's quarterly public CTI artifact and `CTIミクロ四半期系列（名目）` key)
 Loader fixture comparison gate
-  → tests/fixtures/loader-comparison/golden.json (CPI/CTI observation digests, status, and representative 2025年1月 values)
-    → tests/unit/server/lib/data-fixture-comparison.test.ts (independent value/status/error comparison and fail-closed checks for invalid CPI/CTI source pairs)
+  → tests/fixtures/loader-comparison/inputs/** (fixed CPI/CTI source snapshot) + tests/fixtures/loader-comparison/golden.json (observation digests, status, and representative 2025年1月 values)
+    → tests/unit/server/lib/data-fixture-comparison.test.ts (independent value/status/error comparison and fail-closed checks for invalid CPI/CTI fixture pairs)
+Refresh candidate outputs → isolated staged runtime quality suites on each `--check`/publish (independent from the fixed loader fixture inputs)
 data/source/{total_earning,contractual_earnings,scheduled_earnings,total_worked_hours,population_statistics,employment_indices,part_time_worker_ratio}.csv
   → server/lib/dataIo.ts
     → server/lib/data-loader/{earnings,population}.ts (domain-specific loading + caching)

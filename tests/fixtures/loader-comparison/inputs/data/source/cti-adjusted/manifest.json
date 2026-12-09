@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "adjusted-cti-annual-v1",
+  "revision": "2026-11-26",
+  "statisticalCode": "00200567",
+  "artifacts": {
+    "B": {
+      "path": "B.json",
+      "sha256": "55a150042766b4d3eecc75e5396f6561a90dceff3175654dde1215491ec1528b",
+      "revision": "2026-11-26",
+      "statInfId": "000040499069",
+      "logicalSourceStatInfId": "000040499069",
+      "catalogResourceId": "000011030138",
+      "legacyStatInfId": "000040499069",
+      "downloadUrlHash": "ffeb37eb3693fbe998a4ade14b59b6d76380c87ac51b66d6b2bb7a794a7b8d6d",
+      "status": "ready"
+    },
+    "A": {
+      "path": "A.json",
+      "sha256": "e801206155bcf68c11c8fc8d71a7a327b9413097daf572d1e4794c9d5c67db8c",
+      "revision": "2026-11-26",
+      "statInfId": "000040499087",
+      "logicalSourceStatInfId": "000040499087",
+      "catalogResourceId": "000011030156",
+      "legacyStatInfId": "000040499087",
+      "downloadUrlHash": "a6f3b269245a45ae8dbe3677a985cd49ca44c52b45644aad80252443d06ad2ef",
+      "status": "ready"
+    },
+    "L": {
+      "path": "L.json",
+      "sha256": "26902849c7d835a1dcf3db130384600d0f853907fac927e7942fb806e2eec076",
+      "statInfId": null,
+      "sourceUrl": "https://www.stat.go.jp/data/kakei/longtime/zuhyou/lev-jnb.xls",
+      "status": "ready",
+      "revision": "2026-09-20"
+    },
+    "quarterlyNominal": {
+      "path": "../cti_data2025_distribution_adjusted_quarterly.csv",
+      "metadataPath": "../cti_data2025_distribution_adjusted_quarterly.metadata.json",
+      "sha256": "1e61350bb340f4747d286e9d40ff250cb552a1a6fc7fc551da48b5f023f6dfd0",
+      "metadataSha256": "d2cd9378ab1b66643275db5e10ca5abcec67df1db639af73073e2ecfe1c18af1",
+      "revision": "2026-11-26",
+      "statInfId": "000040499087",
+      "logicalSourceStatInfId": "000040499087",
+      "catalogResourceId": "000011030156",
+      "legacyStatInfId": "000040499087",
+      "downloadUrlHash": "a6f3b269245a45ae8dbe3677a985cd49ca44c52b45644aad80252443d06ad2ef",
+      "sourceSha256": "df902abba9fe1bc56a639a395de5aabc021aadc1e315b752741db88aea7e0243",
+      "status": "ready"
+    }
+  },
+  "definitions": {
+    "B": "表1-1-1 基本系列・名目 年平均・総世帯・2025年消費支出平均月額=100",
+    "A": "表2-1-1 調整系列・名目 年平均・総世帯・2025年消費支出平均月額=100",
+    "L": "消費水準指数（世帯人員及び世帯主の年齢分布調整済）二人以上の世帯・原指数年平均・V2計算非使用"
+  }
+}
