@@ -1,6 +1,6 @@
 # Specification: Economic Indicators Dashboard (nextjstest)
 
-> **Current contract notice (2026-10-18):** The integrated ten-category quarterly CTI projection and the basic monthly CTI source remain current. Their implementation uses the composition-adjusted-v2 algorithm with separate annual-public and quarterly-annual-anchor input boundaries. Internal row kinds use estimated-cost-stack and official-quarterly meanings. Historical plan-number schema values remain accepted only by the artifact readers that validate their matching manifest/metadata family; public measurement identifiers and JSON shape remain unchanged. Dedicated legacy quarterly CTI and annual/quarterly GDP support paths are retired. The canonical current sections are [Data Sources](#current-data-sources), [Data Flow](#current-data-flow), [Component Tree](#current-component-tree), and [Requirements](#current-requirements). See [the CTI identifier map](../../../docs/history/cti-contract-evolution.md) for old-name and requirement-anchor traceability, and the [Plan54 evidence currentness audit](../../../docs/history/plan54-evidence-currentness-audit.md) for the 2026-10-18 artifact, analysis, rollback, and dated-record disposition evidence.
+> **Current contract notice (2026-10-18):** The integrated ten-category quarterly CTI projection and the basic monthly CTI source remain current. Their implementation uses the composition-adjusted-v2 algorithm with separate annual-public and quarterly-annual-anchor input boundaries. Internal row kinds use estimated-cost-stack and official-quarterly meanings. Historical plan-number schema values remain accepted only by the artifact readers that validate their matching manifest/metadata family; public measurement identifiers and JSON shape remain unchanged. Dedicated legacy quarterly CTI and annual/quarterly GDP support paths are retired. The canonical current sections are [Data Sources](#current-data-sources), [Data Flow](#current-data-flow), [Component Tree](#current-component-tree), and [Requirements](#requirements). See [the CTI identifier map](../../../docs/history/cti-contract-evolution.md) for old-name and requirement-anchor traceability, and the [Plan54 evidence currentness audit](../../../docs/history/plan54-evidence-currentness-audit.md) for the 2026-10-18 artifact, analysis, rollback, and dated-record disposition evidence.
 
 ## Legacy CTI monthly compatibility field
 
@@ -97,7 +97,7 @@ estimates for 2005Q1–2016Q4 and official adjusted nominal quarterly source val
 from 2017Q1 through the latest complete quarter. The legacy monthly field does
 not create an additional bar. The dedicated Plan38 support key is retired.
 
-### Requirements
+### Historical requirement records
 
 The current WHEN/THEN requirements are consolidated under [Requirements](#current-requirements), in the subsection [Legacy monthly CTI compatibility requirements](#legacy-monthly-compatibility-requirements).
 The current monthly comparison contract is also tracked in [SharedPlan 49](../../../shared_plan/49-newgraph-consumption-total-12ma-plan.md).
@@ -108,9 +108,10 @@ The retired route history and former scenarios have moved to the
 [CTI contract history](../../../docs/history/cti-contract-evolution.md#retired-plan38-quarterly-cti-route).
 The current quarterly contract is described in the integrated quarterly CTI
 specification and the canonical data-flow sections below. This heading remains
-as a compatibility anchor for existing links.
+as an archived section; its former generic requirements heading has been renamed
+to keep the canonical OpenSpec requirements section unambiguous.
 
-### Requirements
+### Historical requirement records
 
 Former Plan38 scenarios are archived with their original WHEN/THEN text in the
 [CTI contract history](../../../docs/history/cti-contract-evolution.md#retired-plan38-quarterly-cti-route).
@@ -121,9 +122,10 @@ The retired GDP route and former scenarios have moved to the
 [CTI contract history](../../../docs/history/cti-contract-evolution.md#retired-annual-and-quarterly-gdp-support).
 Current source dependencies and active CTI contracts are described in the
 canonical data-source, data-flow, and requirement sections. This heading
-remains as a compatibility anchor for existing links.
+remains as an archived section; its former generic requirements heading has
+been renamed to keep the canonical OpenSpec requirements section unambiguous.
 
-### Requirements
+### Historical requirement records
 
 Former GDP support scenarios are archived with their original WHEN/THEN text in
 the [CTI contract history](../../../docs/history/cti-contract-evolution.md#retired-annual-and-quarterly-gdp-support).
@@ -307,7 +309,7 @@ from the raw payload key. The v2 page adapter retains the measurement
 provenance and maps only the compatibility category names; it does not turn an
 unavailable row into an official row.
 
-### Requirements
+### Historical requirement records
 
 The current WHEN/THEN requirements are consolidated under [Requirements](#current-requirements), in the subsection [Plan39 annual adjusted public contract requirements](#plan39-annual-contract-requirements).
 
@@ -379,7 +381,7 @@ matching `plan39-analysis-*.json` artifact is resolved under the normal
 `results/plan39` default. An old schema, missing evidence, or a fingerprint
 mismatch fails closed and preserves `unavailable` estimated rows.
 
-#### Requirements
+#### Historical requirement records
 
 The current WHEN/THEN requirements are consolidated under [Requirements](#current-requirements), in the subsection [Plan39-v2 public route requirements](#plan39-v2-publication-requirements).
 
@@ -1036,10 +1038,10 @@ Plan40 quarterly CTI and Plan37 monthly CTI do not depend on GDP support calcula
 
 <a id="current-requirements"></a>
 
-## Requirements
+## Historical requirement records
 
-This index identifies the current requirement groups without moving their
-existing headings or scenario anchors. Older superseded records remain in
+This historical index identifies the current requirement groups while
+retaining their scenario anchors. Older superseded records remain in
 place for traceability and are labeled as historical where applicable.
 The current requirements and domain contracts linked here are normative;
 dated JEV results, implementation checkpoints, superseded audits, and retired
@@ -5010,7 +5012,7 @@ the documented rounded threshold. This does not make the 2025-endpoint
 retrospective correction an independent forecast validation or a causal
 household-size estimate. Recompute and review the gate whenever inputs change.
 
-### Requirements
+### Historical requirement records
 
 The current WHEN/THEN requirements are consolidated under [Requirements](#current-requirements), in the subsection [Plan39 research-only backtest requirements](#plan39-current-analysis-requirements).
 
@@ -5026,7 +5028,7 @@ The scenario contract is consolidated in [the current Requirements block](#curre
 
 production/base calibration は 2018–2025 とし、target/holdout 2017 は calibration から除外する。sensitivity は baseline（2018–2025）と alternative（2018–2024）を、target/holdout 2017・同一 L ルール（`official_annual`）で期間だけ比較する。月次 L artifact がないため `calendar_year_average` は使用しない。期間、対象年、除外年、入力 coverage、leakage 判定を audit に保存し、必須項目の不足時は `insufficient-data` として fail-closed にする。
 
-### Requirements
+### Historical requirement records
 
 The current WHEN/THEN requirements are consolidated under [Requirements](#current-requirements), in the subsection [Plan39 period-unified audit requirements](#plan39-current-period-requirements).
 
@@ -5121,7 +5123,7 @@ JEVは既存テスト・型チェック・lintその他の検証の代替とは�
 `limitations` の明示はなかった。JEVは既存テスト・型チェック・lint・buildその他の
 検証の代替とは扱わない。
 
-### Requirements
+### Historical requirement records
 
 The current WHEN/THEN requirements are consolidated under [Requirements](#current-requirements), in the subsection [Plan40 evidence and checkpoint requirements](#plan40-evidence-requirements).
 
@@ -5305,7 +5307,7 @@ snapshotから生成する。evidence recordにはcanonical schema識別子とsn
 そのevidenceを既存の共有publication gateへ渡す。evidence不正・不一致、または別の必須Plan40検証が
 失敗した場合はfail-closedとし、古いpass evidenceやPlan39/実質入力の判定を再利用しない。
 
-### Requirements
+### Historical requirement records
 
 The current WHEN/THEN requirements are consolidated under [Requirements](#current-requirements), in the subsection [Plan40 integrated quarterly CTI requirements](#plan40-quarterly-contract-requirements).
 
@@ -5383,7 +5385,7 @@ Plan39 H と費目対応の検証 → `2005–2016 s_i`／四半期推計 builde
 `server/lib/view-models/quarterlyAggregation.ts`（`aggregation=plan41_bridge`）→
 `src/lib/quarterlyPublicProjection.ts` → 名目グラフ、tooltip、データ表、CSV。
 
-### Requirements
+### Historical requirement records
 
 The current WHEN/THEN requirements are consolidated under [Requirements](#current-requirements), in the subsection [Plan41 official quarterly connection requirements](#plan41-official-quarterly-requirements).
 
@@ -5654,7 +5656,7 @@ nominal B/A、Piおよび関連artifact/manifest → 入力metadata・範囲・h
 
 Plan39 nominal B/A・Pi loaderとmanifest/evidence validation → `ctiAdjustedConnectionEstimateV2.ts` のPlan39年次アンカー → `server/lib/view-models/quarterlyAggregation.ts` の歴史季節配分および公式四半期loader・期間別選択 → `src/lib/quarterlyPublicProjection.ts` のcanonical名目投影 → `CpiChart` → `SpendingBarChart` / tooltip / data table / CSV。旧Plan40年次表示用 `CtiAdjustedSeriesSection` はこのcomponent treeに含めず、Plan39年次measurement/loader/projection/data contractsはその削除から独立して維持する。
 
-### Requirements
+### Historical requirement records
 
 The current WHEN/THEN requirements are consolidated under [Requirements](#current-requirements), in the subsection [Plan47 canonical ten-category requirements](#plan47-canonical-series-requirements).
 
@@ -5692,7 +5694,7 @@ Plan39/公式名目rowのcanonical 10費目および総合 → 同じ四半期�
 
 測定・方式選択の限界は維持する。2017Q1–2026Q2の比較は独立した実質正解値との誤差検証ではなく、2005–2016年の適用妥当性やCPI/category coverageを証明しない。特にCTI Otherの総合CPI proxyと住居の帰属家賃除外CPIは分類上の近似であり、同一概念を保証しない。
 
-### Requirements
+### Historical requirement records
 
 The current WHEN/THEN requirements are consolidated under [Requirements](#current-requirements), in the subsection [Plan48 real quarterly CTI requirements](#plan48-real-cti-requirements).
 
@@ -5744,7 +5746,7 @@ G1 report `.data-refresh/2026-10-16T17-32-16.322Z-f64fb8ac-c230-453c-9cf0-ab495f
 
 CLI/core、CPI/CTI/earnings/population adapters、registry/output contract、staging-root validator、journal/recoveryを実装済み。G1〜G6およびKP1〜KP8を受入済み。focused suiteは12 files/297 passed/4 skipped (301 total)。KP6 recovery testは最初のdurable rename後SIGKILLされたchild processの後に、temp root上で通常の`runRefresh`を実行し、focused suiteで成功した。stub adapterは実行前に全canonical bytesが復元済みであることをassertし、新しいstaged outputsを返す。testはpublish完了およびjournal/backup cleanupを確認する。core suite 72/72、全focused suite 12 files/297 passed/4 skipped (301 total)。最終no-op report `.data-refresh/2026-10-16T18-43-06.992Z-42ac1d88-ec2c-419b-be9f-c2baa2505534.json` はこのtest後の成功run。
 
-### Requirements
+### Historical requirement records
 
 The current WHEN/THEN requirements are consolidated under [Requirements](#current-requirements), in the subsection [Plan52 data refresh requirements](#plan52-refresh-requirements).
 
@@ -5776,7 +5778,7 @@ Theme initialization reads only `light`, `dark`, and `system` from storage. Miss
 
 Bundled `data/source/` artifacts → server data loaders and view models → `src/app/page.tsx` → `CpiChart` and chart sections. The page's visible explanation identifies CPI as a 2025-base official connected index and describes salary/consumption as following their own published or comparison-normalization contracts. `src/app/layout.tsx` emits matching metadata, Open Graph, and Twitter descriptions. `useUrlState` parses and normalizes `from`, `to`, `hidden`, and the stable `section` id for `CpiChart`; its single popstate listener captures an exact location snapshot consumed by both filter and section restoration. Filter changes replace the current history entry, explicit section selections push an entry, and passive active-section changes replace it. `useSectionNavigation` owns visible-section tracking, URL section history, deep-link restoration, and suppresses URL writes while restoring from the shared popstate snapshot; `SectionTabs` is a labeled navigation landmark with buttons and `aria-current="location"`, not an ARIA tablist. `ThemeToggle` owns interactive theme cycling, while the layout's early script prevents an incorrect explicit theme before hydration. The `scripts/data-refresh/cli.mjs` pipeline discovers sources through the registry, runs their adapters (including `monthly-labor-actuals`), validates staged outputs and runtime quality, and publishes validated artifacts. The actual-value adapter writes the stable `data/source/monthly_labor_statistics_actual_snapshot.csv`, `data/source/monthly_labor_statistics_actual_snapshot.metadata.json`, and `data/source/monthly_labor_statistics_actual_snapshot.xls` artifacts consumed as a separately managed source snapshot.
 
-### Requirements
+### Historical requirement records
 
 #### Project readiness, source bases, and metadata
 
@@ -5814,3 +5816,102 @@ Bundled `data/source/` artifacts → server data loaders and view models → `sr
 #### Operator documentation
 
 - **WHEN** an operator follows the repository README, **THEN** it identifies Node.js 24.22.1 LTS or a later 24.x patch release and pnpm 11.9.x, distinguishes bundled-data startup from API-backed refresh, names `ESTAT_APP_ID` without a secret value, and provides existing commands for check, publish, and project validation.
+
+## Requirements
+
+The following formal requirements are the current OpenSpec contract. Historical
+requirement details remain above for traceability.
+
+### Requirement: Dashboard uses validated bundled data
+
+The dashboard SHALL render from validated repository-bundled data and SHALL
+not require e-Stat credentials during normal page rendering. Refresh credentials
+remain external inputs and are not written to reports or committed artifacts.
+
+#### Scenario: Render without refresh credentials
+
+- **WHEN** a user opens the dashboard with valid bundled data and no e-Stat API credential configured
+- **THEN** the dashboard renders from `data/source/` without making a refresh request
+
+#### Scenario: Keep refresh credentials outside published artifacts
+
+- **WHEN** an operator runs an e-Stat refresh with `ESTAT_APP_ID`
+- **THEN** the credential value is not included in reports, generated source artifacts, or commits
+
+### Requirement: Validate staged e-Stat candidates before publication
+
+The refresh pipeline SHALL validate source identity, schema, revision, coverage,
+and staged runtime quality before changing canonical data. Check mode SHALL
+report candidate differences without writing canonical outputs.
+
+#### Scenario: Check a candidate without publishing it
+
+- **WHEN** an operator runs `pnpm data:refresh --check`
+- **THEN** the pipeline records candidate and output differences without writing canonical outputs
+
+#### Scenario: Reject an invalid candidate
+
+- **WHEN** source identity, schema, revision, coverage, or staged runtime quality validation fails
+- **THEN** refresh stops and preserves the current canonical data
+
+### Requirement: Run scheduled publication from an isolated Linux checkout
+
+Scheduled refresh SHALL run from a dedicated Linux checkout using the existing
+registry adapters, staging, runtime quality checks, and journaled publication
+flow. The scheduled launcher SHALL prevent overlapping runs and verify the
+checkout and remote state before publishing.
+
+#### Scenario: Execute a scheduled refresh
+
+- **WHEN** cron or systemd starts `scripts/data-refresh/publish-scheduled.mjs --publish`
+- **THEN** the run uses the dedicated checkout, obtains the `flock` lock, checks branch/remote/worktree guards, and runs the existing staged validation and journaled publication flow
+
+### Requirement: Publish only verified managed changes through normal Git hooks
+
+The scheduled publisher SHALL commit and push only changed registry-managed
+outputs after all refresh gates pass. It SHALL use ordinary Git hooks and push
+behavior. When there are no managed output changes, it SHALL leave Git without
+a new commit or push.
+
+#### Scenario: Publish a validated managed output change
+
+- **WHEN** scheduled refresh passes all gates and produces changed managed outputs
+- **THEN** only those managed outputs are committed with normal hooks enabled and pushed through the ordinary Git push path
+
+#### Scenario: Finish a no-op refresh
+
+- **WHEN** scheduled refresh passes and managed outputs are unchanged
+- **THEN** the publisher exits without creating a commit or pushing
+
+### Requirement: Require explicit approval for same-period actuals revisions
+
+The scheduled publisher SHALL not automatically approve changes to actual-value
+data for a period already published. Approval SHALL identify both the period
+and the SHA-256 of the selected source workbook.
+
+#### Scenario: Stop for an unapproved same-period revision
+
+- **WHEN** an actual-value candidate changes values for the already-published period without a matching `--approve-actuals-revision=YYYY-MM@<workbook-sha256>` approval
+- **THEN** refresh stops without committing or pushing the revision
+
+#### Scenario: Accept an explicitly approved same-period revision
+
+- **WHEN** a human supplies an approval whose period and workbook SHA-256 match the candidate selected for publication
+- **THEN** the revision may continue through the remaining validation and publication gates
+
+### Requirement: Stop scheduled publication on failed gates or Git conflicts
+
+The scheduled publisher SHALL report failure and stop when validation, hooks,
+or Git synchronization fails. A normal push SHALL trigger production deployment
+through Vercel Git integration; operators can verify deployment by comparing
+the pushed commit SHA with the deployed SHA.
+
+#### Scenario: Keep a failed scheduled run from publishing
+
+- **WHEN** validation fails, a required approval is absent, a hook fails, or Git synchronization conflicts
+- **THEN** the run does not report success and does not push unvalidated or conflicting output
+
+#### Scenario: Verify the production deployment
+
+- **WHEN** a scheduled publisher successfully pushes a commit
+- **THEN** Vercel Git integration deploys that commit and the pushed commit SHA can be compared with the production deployment SHA
