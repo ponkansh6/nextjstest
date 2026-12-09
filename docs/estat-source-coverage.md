@@ -29,9 +29,10 @@ published CSV before updating this table.
 
 ## e-Stat の週次点検と更新
 
-週1回を目安に公式の公表予定と更新情報を確認し、同じ周期で `--check` を実行する。
-対象の公表後と訂正告知後は随時確認する。予定日は公表見込みで、データの収録期間とは
-異なる。予定日に取得できない場合は、翌営業日を目安に再確認する。
+週1回を目安に公式の公表予定と更新情報を確認する。候補を事前検証する場合は
+`pnpm data:refresh --check` を実行する。対象の公表後と訂正告知後は随時確認する。
+予定日は公表見込みで、データの収録期間とは異なる。予定日に取得できない場合は、
+翌営業日を目安に再確認する。
 
 - 全系列は公表予定と統計データの更新情報を確認する。[e-Stat 公表予定](https://www.e-stat.go.jp/release-calendar)、[更新情報](https://www.e-stat.go.jp/help/data-definition-information/update-information)
 - CPI は全国結果の公表時期と正誤情報を確認する。全国結果は原則として毎月19日を含む週の金曜に公表され、東京区部速報と全国結果で対象月が異なる。[CPI 公表時期](https://www.stat.go.jp/data/cpi/4-1.htm)、[CPI 概要と正誤情報](https://www.stat.go.jp/data/cpi/gaiyou.html)
@@ -92,8 +93,35 @@ pnpm data:refresh "--approve-actuals-revision=YYYY-MM@<64桁の小文字SHA-256>
 ```
 
 この承認は通常の公開 run に限り有効で、`--check` とは併用しない。新しい期間の
-追加には同期間改訂の承認は不要。公開後、CSV と metadata の対象期間・値を照合して
-coverage 表を更新し、内容を確認してから手動で commit する。
+追加には同期間改訂の承認は不要。手動の通常CLIで公開した場合は、CSV と metadata の
+対象期間・値を照合してcoverage 表を更新し、内容を確認してから手動で commit する。
+
+## Linux 専用 checkout での定期公開
+
+定期公開の設定例は、Linux 上の専用 checkout で毎週月曜09:00（Asia/Tokyo）に実行する。
+cron の `flock` wrapper で同時実行を防ぎ、標準出力と標準エラーをログへ追記する。
+
+```cron
+CRON_TZ=Asia/Tokyo
+PATH=/home/shunki/.local/bin:/usr/bin:/bin
+0 9 * * 1 cd /path/to/nextjstest-scheduled && /usr/bin/flock -n /tmp/nextjstest-estat-refresh.lock /home/shunki/.local/bin/node scripts/data-refresh/publish-scheduled.mjs --publish >> /path/to/logs/estat-refresh.log 2>&1
+```
+
+スクリプトはremoteとのGit同期後に `pnpm install --frozen-lockfile --prefer-offline` を行い、
+既存のsource・revision・staged runtime quality検証を通してpublishする。
+品質検証に失敗した場合と、実数原表の同期間改訂に既存の明示承認がない場合は停止し、
+commit/push しない。承認は report を確認した人が通常の CLI により行う。
+変更がある場合は registry 管理対象の outputs だけを通常の Git commit/push に含め、
+既存 hooks を実行する。pushしたcommitをVercel Git連携がproductionへ反映する。
+運用確認時にpush結果のcommit SHAとVercel deployment SHAを照合する。GitHub Actionsは検証用で、
+production deployは実行しない。変更がなければ commit/push せず終了する。
+
+定期checkoutはローカルIDEの作業checkoutと分ける。Git操作の前に専用checkoutのbranchが
+remoteと整合し、未commitの変更がないことを確認する。push競合、hook失敗、deployment SHA
+不一致は成功扱いにしない。
+
+cron または systemd の登録は専用ホスト側で行う。この例はスケジュールを登録しない。
+ログ出力先は専用checkoutの実行ユーザーが書き込める場所を指定する。
 
 ## Adding a required refresh source
 

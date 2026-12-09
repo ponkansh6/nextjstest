@@ -505,7 +505,7 @@ export const PINNED_RUNTIME_INPUTS = Object.freeze({
 export const PINNED_PROJECT_FILES = Object.freeze({
   // Plan 66 updates Browser Mode package commands and excludes archived probe configs from type-check.
   "package.json": "3ea0be8de0b2eda25440a465cfb5de61aa60b72f42688069638c28d7dc068875",
-  "pnpm-lock.yaml": "fe36baa82931543156a9de544f52d2a809a8ca29f6b58c118171241eaeafaaf7",
+  "pnpm-lock.yaml": "4ec530e144378a2909949373a4e7dd7033e25a1d6a8c718840d5910022872323",
   // Catalog-driven actual-table refresh implementation and its registry/execution contract.
   "scripts/data-refresh/adapters/monthly-labor-actuals.mjs":
     "c1eecdce96bd5cbf9a4243a166ca5bf3e0a3175214a5fdbe1ec828ef1a528379",
