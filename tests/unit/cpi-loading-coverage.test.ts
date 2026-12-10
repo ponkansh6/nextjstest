@@ -11,6 +11,14 @@ vi.mock("node:fs", () => ({
   readFileSync: vi.fn(),
 }));
 
+function mockReadFileSync(implementation: (filePath: fs.PathOrFileDescriptor) => string) {
+  // These fixtures always model UTF-8 reads; the mock boundary intentionally
+  // narrows Node's overloaded string-or-Buffer API to the string overload.
+  vi.mocked(fs.readFileSync).mockImplementation(
+    implementation as unknown as typeof fs.readFileSync,
+  );
+}
+
 vi.mock("../../server/lib/dataIo", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../../server/lib/dataIo")>();
   return {
@@ -74,7 +82,7 @@ async function configureCti2025Fixture(options: {
   const { buildCtiFilePaths } = await import("../../server/lib/dataIo");
   const paths = buildCtiFilePaths();
   vi.mocked(fs.existsSync).mockImplementation((filePath) => String(filePath) === paths.metadata);
-  vi.mocked(fs.readFileSync).mockImplementation(((filePath: fs.PathOrFileDescriptor) => {
+  mockReadFileSync((filePath: fs.PathOrFileDescriptor) => {
     const path = String(filePath);
     if (path === pair.mainPath) return options.cti ?? "月,消費支出（名目）\n2025年1月,100";
     if (path === paths.metadata)
@@ -82,7 +90,7 @@ async function configureCti2025Fixture(options: {
         ? options.metadata
         : JSON.stringify(options.metadata ?? {});
     return "";
-  }) as typeof fs.readFileSync);
+  });
   return pair;
 }
 
@@ -99,7 +107,7 @@ describe("CPI loading public contract edge coverage", () => {
 
   it("fails closed and keeps public outputs empty when 2025 metadata is invalid", async () => {
     vi.mocked(fs.existsSync).mockReturnValue(true);
-    vi.mocked(fs.readFileSync).mockImplementation(((filePath: fs.PathOrFileDescriptor) => {
+    mockReadFileSync((filePath: fs.PathOrFileDescriptor) => {
       const path = String(filePath);
       if (path.endsWith("cpi_data2025_long.csv"))
         return "年月,総合,食料\n2025年1月,100,110\n2025年2月,101,111";
@@ -107,7 +115,7 @@ describe("CPI loading public contract edge coverage", () => {
         return "類・品目,総合,食料\nウエイト(2025年指数以降),10000,2000";
       if (path.endsWith("cpi_data2025_long.metadata.json")) return "invalid metadata";
       return "";
-    }) as typeof fs.readFileSync);
+    });
 
     const { getCpiDataStatus, loadCpiDataInternal, loadCpiIndexDataInternal } =
       await import("../../server/lib/data-loader/cpi");
@@ -172,13 +180,13 @@ describe("CPI loading public contract edge coverage", () => {
     const { buildCpiFilePaths } = await import("../../server/lib/dataIo");
     const paths = buildCpiFilePaths();
     vi.mocked(fs.existsSync).mockReturnValue(true);
-    vi.mocked(fs.readFileSync).mockImplementation(((filePath: fs.PathOrFileDescriptor) => {
+    mockReadFileSync((filePath: fs.PathOrFileDescriptor) => {
       const path = String(filePath);
       if (path === paths.main) return fixture.csv;
       if (path === paths.contribution) return fixture.contribution;
       if (path === paths.metadata) return fixture.metadata;
       return "";
-    }) as typeof fs.readFileSync);
+    });
     const { loadCpiIndexDataInternal } = await import("../../server/lib/data-loader/cpi");
 
     const rows = await loadCpiIndexDataInternal();
@@ -246,10 +254,11 @@ describe("CPI loading public contract edge coverage", () => {
 
   it("continues past malformed month rows when a later valid month exists", async () => {
     vi.mocked(fs.existsSync).mockReturnValue(true);
-    vi.mocked(fs.readFileSync).mockImplementation(((filePath: fs.PathOrFileDescriptor) =>
+    mockReadFileSync((filePath: fs.PathOrFileDescriptor) =>
       String(filePath) === "contribution.csv"
         ? "類・品目,総合\nウエイト,10000"
-        : "年月,総合\nnot-a-month,100\n2004年1月,100") as typeof fs.readFileSync);
+        : "年月,総合\nnot-a-month,100\n2004年1月,100",
+    );
     const { validateCpiFiles } = await import("../../server/lib/data-loader/cpiValidation");
 
     expect(
@@ -264,10 +273,9 @@ describe("CPI loading public contract edge coverage", () => {
 
   it("reports a missing date header for an empty index file", async () => {
     vi.mocked(fs.existsSync).mockReturnValue(true);
-    vi.mocked(fs.readFileSync).mockImplementation(((filePath: fs.PathOrFileDescriptor) =>
-      String(filePath) === "contribution.csv"
-        ? "類・品目,総合\nウエイト,10000"
-        : "") as typeof fs.readFileSync);
+    mockReadFileSync((filePath: fs.PathOrFileDescriptor) =>
+      String(filePath) === "contribution.csv" ? "類・品目,総合\nウエイト,10000" : "",
+    );
     const { validateCpiFiles } = await import("../../server/lib/data-loader/cpiValidation");
 
     expect(
@@ -326,10 +334,11 @@ describe("CPI loading public contract edge coverage", () => {
 
   it("rejects duplicate index series in the validated source pair", async () => {
     vi.mocked(fs.existsSync).mockReturnValue(true);
-    vi.mocked(fs.readFileSync).mockImplementation(((filePath: fs.PathOrFileDescriptor) =>
+    mockReadFileSync((filePath: fs.PathOrFileDescriptor) =>
       String(filePath) === "contribution.csv"
         ? "類・品目,総合\nウエイト,10000"
-        : "年月,総合, 総合\n2004年1月,100,100") as typeof fs.readFileSync);
+        : "年月,総合, 総合\n2004年1月,100,100",
+    );
     const { validateCpiFiles } = await import("../../server/lib/data-loader/cpiValidation");
 
     expect(
@@ -399,12 +408,12 @@ describe("CPI loading public contract edge coverage", () => {
     const csv = alterCsv(baseFixture.csv);
     const fixture = build2025PairFixture({ csv });
     vi.mocked(fs.existsSync).mockReturnValue(true);
-    vi.mocked(fs.readFileSync).mockImplementation(((filePath: fs.PathOrFileDescriptor) => {
+    mockReadFileSync((filePath: fs.PathOrFileDescriptor) => {
       const path = String(filePath);
       if (path.endsWith("contribution2025.csv")) return fixture.contribution;
       if (path.endsWith("cpi_data2025_long.metadata.json")) return fixture.metadata;
       return fixture.csv;
-    }) as typeof fs.readFileSync);
+    });
     const { validateCpiPair, buildCpiSourceCandidates } =
       await import("../../server/lib/data-loader/cpiSource");
     const { pairs, metadata } = buildCpiSourceCandidates();
@@ -415,12 +424,12 @@ describe("CPI loading public contract edge coverage", () => {
   it("rejects metadata whose referenced filenames do not match the selected pair", async () => {
     const fixture = build2025PairFixture();
     vi.mocked(fs.existsSync).mockReturnValue(true);
-    vi.mocked(fs.readFileSync).mockImplementation(((filePath: fs.PathOrFileDescriptor) => {
+    mockReadFileSync((filePath: fs.PathOrFileDescriptor) => {
       const path = String(filePath);
       if (path.endsWith("contribution2025.csv")) return fixture.contribution;
       if (path.endsWith("cpi_data2025_long.metadata.json")) return fixture.metadata;
       return fixture.csv;
-    }) as typeof fs.readFileSync);
+    });
     const { validateCpiPair, buildCpiSourceCandidates } =
       await import("../../server/lib/data-loader/cpiSource");
     const { pairs, metadata } = buildCpiSourceCandidates();
@@ -438,10 +447,11 @@ describe("CPI loading public contract edge coverage", () => {
       mainPath: "/fixture/cti.csv",
     };
     selectCtiPairMock.mockReturnValue({ pair });
-    vi.mocked(fs.readFileSync).mockImplementation(((filePath: fs.PathOrFileDescriptor) =>
+    mockReadFileSync((filePath: fs.PathOrFileDescriptor) =>
       String(filePath) === pair.mainPath
         ? "月,消費支出（名目）,食料（名目）\nnot-a-month,1,1\n2004年1月,invalid,invalid"
-        : "no support header") as typeof fs.readFileSync);
+        : "no support header",
+    );
     const { loadCtiDataInternal } = await import("../../server/lib/data-loader/cpi");
 
     const data = await loadCtiDataInternal();
@@ -478,10 +488,11 @@ describe("CPI loading public contract edge coverage", () => {
     const { buildCtiFilePaths } = await import("../../server/lib/dataIo");
     const paths = buildCtiFilePaths();
     vi.mocked(fs.existsSync).mockImplementation((filePath) => String(filePath) === paths.metadata);
-    vi.mocked(fs.readFileSync).mockImplementation(((filePath: fs.PathOrFileDescriptor) =>
+    mockReadFileSync((filePath: fs.PathOrFileDescriptor) =>
       String(filePath) === pair.mainPath
         ? "月,消費支出（名目）\n2025年1月,100"
-        : "invalid metadata") as typeof fs.readFileSync);
+        : "invalid metadata",
+    );
     const { loadCtiDataInternal } = await import("../../server/lib/data-loader/cpi");
 
     const data = await loadCtiDataInternal();
