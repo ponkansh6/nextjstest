@@ -20,26 +20,27 @@ export const BottomSheet: React.FC<BottomSheetProps> = ({
 }) => {
   const sheetRef = useRef<HTMLDivElement>(null);
   const [isMountedForExit, setIsMountedForExit] = useState(open);
-  const [isClosingState, setIsClosingState] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
-  const isClosing = !open || isClosingState;
+  const isClosing = !open;
   const swipeRef = useRef<{ pointerId: number; startX: number; startY: number } | null>(null);
 
   useFocusTrap(sheetRef, open);
 
   useEffect(() => {
     if (open) {
+      // The controlled prop starts a new sheet lifecycle after a prior exit.
+      // Keep this sync so closing immediately after reopening still animates.
+      // oxlint-disable-next-line react/set-state-in-effect
       setIsMountedForExit(true);
-      setIsClosingState(false);
+      // Expansion is gesture state and must reset whenever the parent reopens the sheet.
+      // oxlint-disable-next-line react/set-state-in-effect
       setIsExpanded(false);
       return;
     }
     if (!isMountedForExit) return;
 
-    setIsClosingState(true);
     const timeoutId = window.setTimeout(() => {
       setIsMountedForExit(false);
-      setIsClosingState(false);
     }, 180);
     return () => window.clearTimeout(timeoutId);
   }, [isMountedForExit, open]);

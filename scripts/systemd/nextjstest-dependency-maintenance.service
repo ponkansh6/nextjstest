@@ -1,0 +1,7 @@
+[Unit]
+Description=Audit and update compatible nextjstest dependencies
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/working/nextjstest
+ExecStart=%h/working/nextjstest/scripts/dependency-maintenance.sh

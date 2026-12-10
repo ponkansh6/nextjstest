@@ -51,11 +51,11 @@ export function useUrlState(
         : window.location.search.replace(/^\?/, "")
       : frameworkSearchParamsString;
   const [popStateSnapshot, setPopStateSnapshot] = React.useState<{
-    version: number;
     pathname: string;
     search: string;
   } | null>(null);
   const popStateVersionRef = React.useRef(0);
+  const [popStateVersion, setPopStateVersion] = React.useState(0);
   const didNormalizeInitialSectionRef = React.useRef(false);
   const currentPathname = typeof window === "undefined" ? "" : window.location.pathname;
   const currentSearch = typeof window === "undefined" ? "" : window.location.search;
@@ -63,8 +63,8 @@ export function useUrlState(
   useIsomorphicLayoutEffect(() => {
     const handlePopState = () => {
       popStateVersionRef.current += 1;
+      setPopStateVersion((version) => version + 1);
       setPopStateSnapshot({
-        version: popStateVersionRef.current,
         pathname: window.location.pathname,
         search: window.location.search,
       });
@@ -94,17 +94,17 @@ export function useUrlState(
     );
   }, [sectionIds]);
 
-  React.useEffect(() => {
-    if (!popStateSnapshot) return;
-    const snapshotSearch = popStateSnapshot.search.replace(/^\?/, "");
-    if (
-      currentPathname !== popStateSnapshot.pathname ||
+  if (
+    popStateSnapshot &&
+    (currentPathname !== popStateSnapshot.pathname ||
       currentSearch !== popStateSnapshot.search ||
-      searchParamsString === snapshotSearch
-    ) {
-      setPopStateSnapshot(null);
-    }
-  }, [currentPathname, currentSearch, popStateSnapshot, searchParamsString]);
+      searchParamsString === popStateSnapshot.search.replace(/^\?/, ""))
+  ) {
+    // Retire the fallback as soon as the browser URL changes or Next catches
+    // up. Doing this as a guarded render adjustment keeps a retired snapshot
+    // from becoming active again if Next later reports an intermediate query.
+    setPopStateSnapshot(null);
+  }
 
   const currentParams = React.useMemo(() => {
     if (
@@ -177,7 +177,7 @@ export function useUrlState(
     to,
     hiddenKeys,
     section,
-    popStateVersion: popStateSnapshot?.version ?? popStateVersionRef.current,
+    popStateVersion,
     updateUrl,
   };
 }

@@ -42,6 +42,7 @@
     "type-check": "tsc --noEmit",
     "type-check:fast": "tsgo --noEmit",
     "security-check": "pnpm audit --audit-level=high && secretlint \"**/*\"",
+    "deps:maintain": "bash scripts/dependency-maintenance.sh",
     "prepare": "husky"
   },
   "dependencies": {

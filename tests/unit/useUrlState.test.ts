@@ -181,6 +181,26 @@ describe("useUrlState current URL state contract", () => {
     expect(window.location.search).toBe("?from=2010&to=2021");
   });
 
+  it("does not revive a retired popstate snapshot after Next has caught up", () => {
+    window.history.replaceState({}, "", "/dashboard?from=2012&to=2024");
+    mockSearchParams.mockReturnValue({ toString: () => "from=2000&to=2001" });
+    const { result, rerender } = renderHook(() => useUrlState(2005, 2026));
+
+    act(() => {
+      window.history.pushState({}, "", "/dashboard?from=2010&to=2021");
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+    expect(result.current).toMatchObject({ from: 2010, to: 2021 });
+
+    mockSearchParams.mockReturnValue({ toString: () => "from=2010&to=2021" });
+    rerender();
+    expect(result.current).toMatchObject({ from: 2010, to: 2021 });
+
+    mockSearchParams.mockReturnValue({ toString: () => "from=2015&to=2020" });
+    rerender();
+    expect(result.current).toMatchObject({ from: 2015, to: 2020 });
+  });
+
   it("retires a popstate snapshot after the pathname changes before React reads it", () => {
     window.history.replaceState({}, "", "/before?from=2012&to=2024");
     const { result } = renderHook(() => useUrlState(2005, 2026));

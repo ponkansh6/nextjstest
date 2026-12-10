@@ -185,6 +185,9 @@ export function useSectionNavigation({
     if (popStateVersion === 0) return;
     const id = resolvedInitialActiveId;
     activeIdRef.current = id;
+    // popstate is an external history event; reflect its selected section immediately
+    // while the next animation frame restores the corresponding scroll position.
+    // oxlint-disable-next-line react/set-state-in-effect
     setActiveId(id);
     const frame = window.requestAnimationFrame(() => {
       animationFrameIdsRef.current.delete(frame);

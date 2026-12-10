@@ -80,3 +80,27 @@ Pixel 7 22件がmanifest/count validationを通過しました。関連unit 3 fi
 pre-pushはpush impactに応じて関連テストまたはfull static/unit gatesを選び、
 standardとPixel 7を実行してbuild後に `127.0.0.1:3001` でNext serverの起動と
 readinessだけを確認します。この確認ではrouteやbrowser interactionを実行しません。
+
+## 依存関係の定期監査と更新
+
+`pnpm run deps:maintain` は専用の一時 clone で監査を行い、既存のmanifest範囲内で
+更新できる依存関係があれば `pnpm-lock.yaml` のみを変更します。更新前後の `pnpm audit`
+と `pnpm run security-check` を通した後、通常のpre-commit/pre-push hookを実行して
+`origin/main` にpushします。更新候補がない場合はcommitせず終了します。
+
+自動実行には、同梱のsystemd user timerをインストールします。初期設定は毎週月曜
+09:00（ローカル時刻）です。timerはこのリポジトリが `~/working/nextjstest` にある
+環境向けです。配置が異なる場合はservice内の `WorkingDirectory` と `ExecStart` を
+実際のパスに合わせてから有効化してください。
+
+```bash
+mkdir -p ~/.config/systemd/user
+cp scripts/systemd/nextjstest-dependency-maintenance.service scripts/systemd/nextjstest-dependency-maintenance.timer ~/.config/systemd/user/
+systemctl --user daemon-reload
+systemctl --user enable --now nextjstest-dependency-maintenance.timer
+systemctl --user list-timers nextjstest-dependency-maintenance.timer
+```
+
+この手順を実行するまではtimerは登録されません。手動実行時は
+`pnpm run deps:maintain`、実行結果の確認には
+`journalctl --user -u nextjstest-dependency-maintenance.service` を使います。
