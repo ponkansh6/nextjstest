@@ -38,7 +38,41 @@ vi.mock("recharts", () => ({
       {children}
     </div>
   ),
-  Bar: ({ dataKey }: { dataKey: string }) => <div data-testid="bar-mock" data-key={dataKey} />,
+  Bar: ({
+    dataKey,
+    shape,
+  }: {
+    dataKey: string;
+    shape?: (props: {
+      width: number;
+      height: number;
+      originalDataIndex: number;
+    }) => React.ReactNode;
+  }) => {
+    const shapeResults =
+      typeof shape === "function"
+        ? [
+            shape({ width: Number.NaN, height: 10, originalDataIndex: 1 }),
+            shape({ width: 10, height: Number.NaN, originalDataIndex: 2 }),
+            shape({ width: 0, height: 10, originalDataIndex: 3 }),
+            shape({ width: 10, height: 0, originalDataIndex: 4 }),
+            shape({ width: 12, height: 8, originalDataIndex: 5 }),
+          ]
+        : [];
+
+    return (
+      <div
+        data-testid="bar-mock"
+        data-key={dataKey}
+        data-null-shapes={shapeResults.filter((result) => result === null).length}
+      >
+        {shapeResults}
+      </div>
+    );
+  },
+  Rectangle: (props: { width?: number; height?: number }) => (
+    <rect data-testid="bar-rectangle" data-width={props.width} data-height={props.height} />
+  ),
   Line: ({ dataKey }: { dataKey: string }) => <div data-testid="line-mock" data-key={dataKey} />,
   CartesianGrid: () => <div data-testid="cartesian-grid" />,
   XAxis: (props: { ticks?: string[]; interval?: number }) => (
@@ -156,6 +190,18 @@ describe("SpendingBarChart component legendMode tests", () => {
     expect(contract?.getAttribute("data-series")).toContain(TEST_SYNTHETIC_KEY);
     const value = container.querySelector(`[data-series-key="${TEST_SYNTHETIC_KEY}"]`);
     expect(value?.getAttribute("data-value")).toBe("100");
+  });
+
+  it("omits invalid bar shapes and renders valid bars at their original data index", () => {
+    const { container } = renderChart({
+      data: [{ label: "2005Q1", 年: 2005, quarter: 1, 年月: "2005Q1", 食料: 100 }],
+      keys: ["食料"],
+    });
+
+    const bar = container.querySelector('[data-testid="bar-mock"]');
+    expect(bar?.getAttribute("data-null-shapes")).toBe("4");
+    expect(container.querySelectorAll('[data-testid="bar-rectangle"]')).toHaveLength(1);
+    expect(container.querySelector("g[data-index='5']")).not.toBeNull();
   });
 
   it("keeps normalized expense output unchanged with or without the advanced flag", () => {
