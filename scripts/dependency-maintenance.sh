@@ -32,12 +32,14 @@ readonly COMMON_GIT_DIR
 exec 9>"$COMMON_GIT_DIR/dependency-maintenance.lock"
 flock -n 9 || fail 'another maintenance run is already active'
 
-WORK_DIR="$(mktemp -d "${TMPDIR:-/tmp}/nextjstest-deps.XXXXXX")"
+WORK_DIR="$(mktemp -d "$PROJECT_ROOT/.dependency-maintenance.XXXXXX")"
 readonly WORK_DIR
 cleanup() {
   rm -rf -- "$WORK_DIR"
 }
 trap cleanup EXIT
+mkdir "$WORK_DIR/tmp"
+export TMPDIR="$WORK_DIR/tmp"
 
 log "Cloning $BRANCH from the approved repository"
 git clone --quiet --single-branch --branch "$BRANCH" "$APPROVED_REMOTE" "$WORK_DIR/repo"
@@ -88,18 +90,25 @@ run_audit() {
   audit_report "$report_file" "$exit_code" || fail "$label audit could not be verified"
 }
 
+assert_only_lockfile_modified() {
+  local label="$1"
+  local status
+  status="$(git status --porcelain=v1 --untracked-files=all)" || fail "could not inspect $label output"
+  if [[ -n "$status" && "$status" != ' M pnpm-lock.yaml' && "$status" != 'M  pnpm-lock.yaml' && "$status" != 'MM pnpm-lock.yaml' ]]; then
+    fail "unexpected $label output: $status"
+  fi
+  printf '%s' "$status"
+}
+
 run_audit before-upgrade
 
 log 'Updating dependencies within the existing manifest ranges'
 timeout 10m pnpm update --no-save
 
 git diff --check || fail 'dependency update produced whitespace errors'
-mapfile -t changed_files < <(git status --short --untracked-files=all | awk '{print $2}')
-for file in "${changed_files[@]}"; do
-  [[ "$file" == 'pnpm-lock.yaml' ]] || fail "unexpected update output: $file"
-done
+status="$(assert_only_lockfile_modified 'dependency update')" || fail 'could not verify dependency update output'
 
-if [[ "${#changed_files[@]}" -eq 0 ]]; then
+if [[ -z "$status" ]]; then
   log 'No compatible dependency updates are available'
   exit 0
 fi
@@ -117,14 +126,23 @@ run_audit after-upgrade
 log 'Running the repository security gate'
 pnpm run security-check
 
+assert_only_lockfile_modified 'security gate'
+
 git add -- pnpm-lock.yaml
-if git diff --cached --quiet; then
+staged_files="$(git diff --cached --name-only)" || fail 'could not inspect staged files'
+if [[ -z "$staged_files" ]]; then
   log 'No lockfile changes remain after installation'
   exit 0
 fi
+[[ "$staged_files" == 'pnpm-lock.yaml' ]] || fail 'only pnpm-lock.yaml may be committed'
 
 log 'Committing through the repository pre-commit hook'
 git commit -m 'chore(deps): update compatible dependencies'
+
+committed_files="$(git diff-tree --no-commit-id --name-only -r HEAD)" || fail 'could not inspect committed files'
+[[ "$committed_files" == 'pnpm-lock.yaml' ]] || fail 'commit contains unexpected files'
+status="$(git status --porcelain=v1 --untracked-files=all)" || fail 'could not inspect post-commit working tree'
+[[ -z "$status" ]] || fail "working tree changed during commit: $status"
 
 log 'Pushing through the repository pre-push checks'
 if [[ -f "$PROJECT_ROOT/.env.local" ]]; then

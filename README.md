@@ -83,10 +83,17 @@ readinessだけを確認します。この確認ではrouteやbrowser interactio
 
 ## 依存関係の定期監査と更新
 
+通常の直接依存には原則として `^` を使い、メジャー更新は手動で判断します。
+日付付きの TypeScript プレビュー版は固定し、xlsx は検証済みの同梱ファイルを使います。
+依存定義やロックファイルの変更後は `pnpm check:data-refresh-pins` で差分を確認し、
+レビューしたハッシュを `scripts/data-refresh/runtime-validator.mjs` に反映します。
+
 `pnpm run deps:maintain` は専用の一時 clone で監査を行い、既存のmanifest範囲内で
 更新できる依存関係があれば `pnpm-lock.yaml` のみを変更します。更新前後の `pnpm audit`
 と `pnpm run security-check` を通した後、通常のpre-commit/pre-push hookを実行して
 `origin/main` にpushします。更新候補がない場合はcommitせず終了します。
+作業用cloneと子プロセスの一時ファイルはリポジトリ内の一時ディレクトリに作成し、
+実行終了時に削除します。
 
 自動実行には、同梱のsystemd user timerをインストールします。初期設定は毎週月曜
 09:00（ローカル時刻）です。timerはこのリポジトリが `~/working/nextjstest` にある

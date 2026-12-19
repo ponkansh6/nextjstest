@@ -64,6 +64,7 @@ log/
 .vercel
 .env.local
 /.data-refresh/
+/.dependency-maintenance.*/
 /shared_plan/
 
 # Local browser investigation artifacts and phase6 experiments

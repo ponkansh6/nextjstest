@@ -5883,6 +5883,40 @@ a new commit or push.
 - **WHEN** scheduled refresh passes and managed outputs are unchanged
 - **THEN** the publisher exits without creating a commit or pushing
 
+### Requirement: Run weekly dependency maintenance with verified lockfile changes
+
+The dependency maintenance timer SHALL run the maintenance script every Monday
+at 09:00 with persistent timer behavior. The script SHALL serialize runs with
+a shared Git-directory lock, stop when Git status cannot be read, and publish
+only a verified `pnpm-lock.yaml` change after audits, the security check, and
+normal Git hooks pass. If hooks introduce changes beyond the lockfile, the
+script SHALL stop after commit and before push.
+
+#### Scenario: Update compatible dependencies
+
+- **WHEN** weekly maintenance resolves stable direct dependencies from the registry
+- **THEN** it uses the declared caret ranges and leaves major upgrades for manual review. The dated TypeScript preview and vendored xlsx remain fixed.
+
+#### Scenario: Start weekly dependency maintenance
+
+- **WHEN** the enabled systemd timer reaches Monday 09:00
+- **THEN** it starts `scripts/dependency-maintenance.sh` from the project checkout and catches up after downtime
+
+#### Scenario: Reject untrusted or unreadable update state
+
+- **WHEN** dependency maintenance cannot read Git status or finds a changed path other than `pnpm-lock.yaml`
+- **THEN** it stops without committing or pushing
+
+#### Scenario: Publish a verified lockfile update
+
+- **WHEN** dependency audits and the security check pass and the update changes only `pnpm-lock.yaml`
+- **THEN** the script commits and pushes that file through the normal pre-commit and pre-push hooks, after confirming the hooks introduced no other changes; if a hook introduces another change, it stops before push
+
+#### Scenario: Finish when dependencies are current
+
+- **WHEN** dependency maintenance finds no lockfile update
+- **THEN** it exits without creating a commit or pushing
+
 ### Requirement: Require explicit approval for same-period actuals revisions
 
 The scheduled publisher SHALL not automatically approve changes to actual-value
