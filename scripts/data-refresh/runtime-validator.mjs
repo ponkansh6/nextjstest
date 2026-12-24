@@ -503,8 +503,8 @@ export const PINNED_RUNTIME_INPUTS = Object.freeze({
 // `node scripts/data-refresh/print-runtime-project-hashes.mjs` to display both the pinned value
 // and candidate SHA-256 for this exact list. Review candidates and update this map manually.
 export const PINNED_PROJECT_FILES = Object.freeze({
-  "package.json": "6e42d1334d83f3d67b08749f6daf8c1b80b4acfa0202ac5e143bc64801f4619a",
-  "pnpm-lock.yaml": "bef77667c0696dd72a0f04c8c244da5a94a4e01b99bc430ba6c92d4f6cced42f",
+  "package.json": "58b27544f76dd6a70ec9d32eca864e70cf139cadc1ff862b97a959976a878229",
+  "pnpm-lock.yaml": "d65dd1194b3d4824c011d63c6a320824a1bfed4f6bf9136a6936c8414e039a40",
   // Catalog-driven actual-table refresh implementation and its registry/execution contract.
   "scripts/data-refresh/adapters/monthly-labor-actuals.mjs":
     "c1eecdce96bd5cbf9a4243a166ca5bf3e0a3175214a5fdbe1ec828ef1a528379",
