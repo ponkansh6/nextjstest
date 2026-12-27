@@ -20,6 +20,17 @@ const isPublicQuarterlyRow = (row: QuarterlyView): boolean =>
   row.quarter >= 1 &&
   row.quarter <= 4;
 
+const isQuarterlyRowVisible = (
+  row: QuarterlyView,
+  startYear: number,
+  endYear: number,
+  hiddenQuarters: readonly number[],
+): boolean =>
+  isPublicQuarterlyRow(row) &&
+  row.年 >= startYear &&
+  row.年 <= endYear &&
+  !hiddenQuarters.includes(row.quarter);
+
 export function useCpiChartDisplayData({
   data,
   quarterlyNominalData,
@@ -43,19 +54,17 @@ export function useCpiChartDisplayData({
 
   const filteredQuarterlyNominalData = useMemo(
     () =>
-      quarterlyNominalData
-        .filter(isPublicQuarterlyRow)
-        .filter((row) => row.年 >= startYear && row.年 <= endYear)
-        .filter((row) => !hiddenQuarters.includes(row.quarter)),
+      quarterlyNominalData.filter((row) =>
+        isQuarterlyRowVisible(row, startYear, endYear, hiddenQuarters),
+      ),
     [quarterlyNominalData, startYear, endYear, hiddenQuarters],
   );
 
   const filteredQuarterlyRealData = useMemo(
     () =>
-      quarterlyRealData
-        .filter(isPublicQuarterlyRow)
-        .filter((row) => row.年 >= startYear && row.年 <= endYear)
-        .filter((row) => !hiddenQuarters.includes(row.quarter)),
+      quarterlyRealData.filter((row) =>
+        isQuarterlyRowVisible(row, startYear, endYear, hiddenQuarters),
+      ),
     [quarterlyRealData, startYear, endYear, hiddenQuarters],
   );
 

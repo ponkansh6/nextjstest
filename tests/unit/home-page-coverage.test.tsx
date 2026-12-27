@@ -199,6 +199,7 @@ describe("home page public status and rendering branches", () => {
   it("preserves explicit comparison validation reasons", async () => {
     setLoaderState({
       consumptionRows: [
+        { ...cpiRows[0] },
         {
           ...cpiRows[0],
           measurements: {
@@ -206,6 +207,16 @@ describe("home page public status and rendering branches", () => {
               source: "comparison validation source",
               seriesStatus: "invalid",
               seriesReason: "comparison series failed validation",
+            },
+          },
+        },
+        {
+          ...cpiRows[0],
+          measurements: {
+            "消費(総合)": {
+              source: "later valid source",
+              seriesStatus: "valid",
+              seriesReason: null,
             },
           },
         },

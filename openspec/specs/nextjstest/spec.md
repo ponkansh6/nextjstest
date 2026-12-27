@@ -3994,6 +3994,10 @@ Phase 1-1〜1-3 responsibilities are split without changing the public flow: `us
 
 `useSectionNavigation` owns `activeId` and the `scroll`/`scrollend` listeners. Active-section detection uses `scrollY + innerHeight * 0.4` and each section's `offsetTop`/`offsetHeight` range. Tab selection sets the active id and performs smooth scrolling, resolving a mounted section by id or using the `data-lazy-section` fallback for a `LazyMount` section that is not yet mounted. It tracks programmatic scrolling with `requestAnimationFrame`, suppresses active-section updates and tooltip display while that scroll is in progress, and releases suppression on `scrollend` or the 150ms timer (with stable-frame/max-frame tracking as the fallback). Unmount cleanup removes listeners and clears the timer and all outstanding rAF callbacks. The existing public UI, data model, API, URL/storage contracts, and `SectionTabs` horizontal-scroll contract remain unchanged.
 
+WHEN both the selected section and its lazy placeholder disappear during scroll tracking,
+THEN tracking stops after the existing 180-frame limit is exceeded and tooltip suppression
+ends after the existing 150 ms delay.
+
 ```
 e-Stat official CPI long connected CSV (`statInfId=000040482945`) + source-original SHA-256
   → data/source/cpi-2025-official-series.csv (minimal official code/name snapshot; SHA-256 recorded in metadata)

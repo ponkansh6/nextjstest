@@ -73,4 +73,50 @@ describe("useCpiChartDisplayData", () => {
     expect(labelsFor(result.current.filteredQuarterlyNominalData)).toEqual(labels2005);
     expect(labelsFor(result.current.filteredQuarterlyRealData)).toEqual(labels2005);
   });
+
+  it("filters asymmetric quarterly series independently at inclusive year and hidden-quarter boundaries", () => {
+    const makeRow = (year: number, quarter: number, value: string): QuarterlyView => ({
+      label: `${year}Q${quarter}`,
+      quarter,
+      年: year,
+      年月: `${year}Q${quarter}`,
+      value,
+    });
+    const nominal = [
+      makeRow(2004, 4, "before"),
+      makeRow(2005, 1, "n-start"),
+      makeRow(2006, 4, "n-end"),
+      makeRow(2007, 1, "after"),
+      { ...makeRow(2005, 2, "bad-label"), label: "bad" },
+      { ...makeRow(2005, 3, "bad-quarter"), quarter: 5 },
+    ];
+    const real = [makeRow(2005, 2, "r-start"), makeRow(2006, 1, "r-end")];
+
+    const { result, rerender } = renderHook(
+      ({ hiddenQuarters }: { hiddenQuarters: number[] }) =>
+        useCpiChartDisplayData({
+          data: [],
+          quarterlyNominalData: nominal,
+          quarterlyRealData: real,
+          totalEarningData: [],
+          startYear: 2005,
+          endYear: 2006,
+          hiddenQuarters,
+        }),
+      { initialProps: { hiddenQuarters: [] as number[] } },
+    );
+
+    expect(result.current.filteredQuarterlyNominalData.map((row) => row.value)).toEqual([
+      "n-start",
+      "n-end",
+    ]);
+    expect(result.current.filteredQuarterlyRealData.map((row) => row.value)).toEqual([
+      "r-start",
+      "r-end",
+    ]);
+
+    rerender({ hiddenQuarters: [1, 4] });
+    expect(result.current.filteredQuarterlyNominalData.map((row) => row.value)).toEqual([]);
+    expect(result.current.filteredQuarterlyRealData.map((row) => row.value)).toEqual(["r-start"]);
+  });
 });

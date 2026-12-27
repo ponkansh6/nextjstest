@@ -15,29 +15,31 @@ import {
 
 export const revalidate = false;
 
+type ConsumptionMeasurement = {
+  source?: string;
+  seriesStatus?: "valid" | "invalid";
+  seriesReason?: string | null;
+};
+
+function findConsumptionMeasurement(
+  rows: Awaited<ReturnType<typeof loadTotalEarningData>>,
+): ConsumptionMeasurement | undefined {
+  for (const row of rows) {
+    const measurements = (row as { measurements?: Record<string, ConsumptionMeasurement> })
+      .measurements;
+    const measurement = measurements?.[CONSUMPTION_TOTAL_12MA_KEY];
+    if (measurement !== undefined) return measurement;
+  }
+  return undefined;
+}
+
 export default async function Page() {
   const [cleanData, totalEarningData, cpiDataStatus] = await Promise.all([
     loadCpiData(),
     loadTotalEarningData(),
     getCpiDataStatus(),
   ]);
-  const consumptionMeasurement = totalEarningData
-    .map(
-      (row) =>
-        (
-          row as typeof row & {
-            measurements?: Record<
-              string,
-              {
-                source?: string;
-                seriesStatus?: "valid" | "invalid";
-                seriesReason?: string | null;
-              }
-            >;
-          }
-        ).measurements?.[CONSUMPTION_TOTAL_12MA_KEY],
-    )
-    .find((measurement) => measurement !== undefined);
+  const consumptionMeasurement = findConsumptionMeasurement(totalEarningData);
   const consumptionSeriesState = {
     status: consumptionMeasurement?.seriesStatus ?? "invalid",
     reason: consumptionMeasurement?.seriesReason ?? null,

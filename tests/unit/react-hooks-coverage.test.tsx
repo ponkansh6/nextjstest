@@ -406,6 +406,35 @@ describe("React hook coverage", () => {
     unmount();
   });
 
+  it("useSectionNavigation ends the chase when a selected target disappears", () => {
+    vi.useFakeTimers();
+    const frames: FrameRequestCallback[] = [];
+    vi.spyOn(window, "requestAnimationFrame").mockImplementation((callback) => {
+      frames.push(callback);
+      return frames.length;
+    });
+    const target = document.createElement("section");
+    target.id = "temporary";
+    vi.spyOn(target, "scrollIntoView").mockImplementation(() => undefined);
+    vi.spyOn(target, "getBoundingClientRect").mockReturnValue({ top: 0 } as DOMRect);
+    document.body.append(target);
+    const { result, unmount } = renderHook(() =>
+      useSectionNavigation({ sections: [{ id: "temporary" }] }),
+    );
+    act(() => result.current.handleSelectSection("temporary"));
+    target.remove();
+
+    for (let frameNumber = 0; frameNumber < 181; frameNumber++) {
+      const frame = frames.shift();
+      if (frame) act(() => frame(frameNumber * 16));
+    }
+
+    expect(frames).toHaveLength(0);
+    act(() => vi.advanceTimersByTime(150));
+    expect(result.current.isProgrammaticScroll).toBe(false);
+    unmount();
+  });
+
   it("useSectionNavigation restores a non-default section without URL writes and honors reduced motion", () => {
     const frames: Array<{ callback: FrameRequestCallback; id: number }> = [];
     const cancelled: number[] = [];

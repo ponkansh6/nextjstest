@@ -148,6 +148,10 @@ export function useSectionNavigation({
         framesElapsed++;
         const current = getTarget();
         if (!current) {
+          if (framesElapsed > MAX_FRAMES) {
+            endProgrammaticScroll();
+            return;
+          }
           scheduleChase();
           return;
         }
