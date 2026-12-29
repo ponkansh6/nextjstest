@@ -5870,6 +5870,27 @@ checkout and remote state before publishing.
 - **WHEN** cron or systemd starts `scripts/data-refresh/publish-scheduled.mjs --publish`
 - **THEN** the run uses the dedicated checkout, obtains the `flock` lock, checks branch/remote/worktree guards, and runs the existing staged validation and journaled publication flow
 
+### Requirement: Retry e-Stat transport timeouts within the configured bound
+
+The e-Stat transport SHALL apply the configured `maxRetries` exponential
+backoff to timeouts while fetching a response and while reading its JSON body.
+When all attempts time out, it SHALL report the normalized `api-timeout` error.
+
+#### Scenario: Retry a timeout while fetching
+
+- **WHEN** an e-Stat fetch attempt exceeds its timeout and retries remain
+- **THEN** the transport retries after the configured exponential backoff and stops after `maxRetries`
+
+#### Scenario: Retry a timeout while reading JSON
+
+- **WHEN** reading a fetched response as JSON exceeds its timeout and retries remain
+- **THEN** the transport retries the request after the configured exponential backoff and stops after `maxRetries`
+
+#### Scenario: Report exhausted transport timeouts
+
+- **WHEN** fetch or JSON-read attempts all time out through the retry limit
+- **THEN** the refresh reports `api-timeout` and does not publish the failed candidate
+
 ### Requirement: Publish only verified managed changes through normal Git hooks
 
 The scheduled publisher SHALL commit and push only changed registry-managed

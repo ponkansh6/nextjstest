@@ -796,8 +796,12 @@ async function requestWithRetry({ fetchImpl, url, timeoutMs, maxRetries, retryBa
     } catch (error) {
       clearTimeout(timer);
       if (error instanceof RefreshError) throw error;
-      if (error?.name === "AbortError")
-        throw new RefreshError("api-timeout", "e-Stat API request timed out.");
+      if (error?.name === "AbortError") {
+        if (attempt >= maxRetries)
+          throw new RefreshError("api-timeout", "e-Stat API request timed out.");
+        await delay(retryBaseMs * 2 ** attempt);
+        continue;
+      }
       if (attempt >= maxRetries)
         throw new RefreshError(
           "api-network-error",
@@ -826,8 +830,12 @@ async function requestWithRetry({ fetchImpl, url, timeoutMs, maxRetries, retryBa
       return { response, payload };
     } catch (error) {
       clearTimeout(timer);
-      if (error?.name === "AbortError")
-        throw new RefreshError("api-timeout", "e-Stat API request timed out.");
+      if (error?.name === "AbortError") {
+        if (attempt >= maxRetries)
+          throw new RefreshError("api-timeout", "e-Stat API request timed out.");
+        await delay(retryBaseMs * 2 ** attempt);
+        continue;
+      }
       throw new RefreshError("api-invalid-json", "e-Stat API returned invalid JSON.");
     }
   }

@@ -14,6 +14,102 @@ const jsonResponse = (payload) =>
   });
 
 describe("e-Stat API transport v3 response contract", () => {
+  it("retries a timed-out catalog request within the configured retry limit", async () => {
+    let calls = 0;
+    const result = await fetchDataCatalog({
+      appId: "fixture-secret",
+      retryBaseMs: 0,
+      maxRetries: 1,
+      fetchImpl: async () => {
+        calls += 1;
+        if (calls === 1) throw new DOMException("request timed out", "AbortError");
+        return jsonResponse({
+          GET_DATA_CATALOG: {
+            RESULT: { STATUS: "0" },
+            DATA_CATALOG_LIST_INF: {
+              NUMBER: "0",
+              RESULT_INF: { FROM_NUMBER: "1", TO_NUMBER: "0" },
+            },
+          },
+        });
+      },
+    });
+
+    expect(calls).toBe(2);
+    expect(result).toEqual({ datasetCount: 0, datasets: [], declaredTotal: 0, pageCount: 1 });
+  });
+
+  it("retries when reading a catalog response times out", async () => {
+    let calls = 0;
+    const result = await fetchDataCatalog({
+      appId: "fixture-secret",
+      retryBaseMs: 0,
+      maxRetries: 1,
+      fetchImpl: async () => {
+        calls += 1;
+        if (calls === 1)
+          return {
+            ok: true,
+            status: 200,
+            headers: new Headers({ "content-type": "application/json" }),
+            json: async () => {
+              throw new DOMException("response timed out", "AbortError");
+            },
+          };
+        return jsonResponse({
+          GET_DATA_CATALOG: {
+            RESULT: { STATUS: "0" },
+            DATA_CATALOG_LIST_INF: {
+              NUMBER: "0",
+              RESULT_INF: { FROM_NUMBER: "1", TO_NUMBER: "0" },
+            },
+          },
+        });
+      },
+    });
+
+    expect(calls).toBe(2);
+    expect(result).toEqual({ datasetCount: 0, datasets: [], declaredTotal: 0, pageCount: 1 });
+  });
+
+  it("returns api-timeout after all catalog timeout retries are exhausted", async () => {
+    let calls = 0;
+    await expect(
+      fetchDataCatalog({
+        appId: "fixture-secret",
+        retryBaseMs: 0,
+        maxRetries: 2,
+        fetchImpl: async () => {
+          calls += 1;
+          throw new DOMException("request timed out", "AbortError");
+        },
+      }),
+    ).rejects.toMatchObject({ code: "api-timeout" });
+    expect(calls).toBe(3);
+  });
+
+  it("limits JSON body timeouts to four total attempts by default", async () => {
+    let calls = 0;
+    await expect(
+      fetchDataCatalog({
+        appId: "fixture-secret",
+        retryBaseMs: 0,
+        fetchImpl: async () => {
+          calls += 1;
+          return {
+            ok: true,
+            status: 200,
+            headers: new Headers({ "content-type": "application/json" }),
+            json: async () => {
+              throw new DOMException("response timed out", "AbortError");
+            },
+          };
+        },
+      }),
+    ).rejects.toMatchObject({ code: "api-timeout" });
+    expect(calls).toBe(4);
+  });
+
   it("attaches only the allowlisted operation phase to schema failures", async () => {
     const failures = await Promise.all([
       fetchDataCatalog({
