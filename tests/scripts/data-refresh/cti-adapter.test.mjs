@@ -118,6 +118,7 @@ for (const contract of source.fileCandidateIdentities) {
 }
 source.fileCandidateIdentities[0].tableIncludes = ["基本系列（原数値）"];
 const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
+const fixtureNow = () => new Date("2026-12-15T00:00:00.000Z");
 
 const fixtureCtiAdapter = (options) =>
   ctiAdapter({
@@ -691,7 +692,7 @@ describe("CTI refresh adapter", () => {
       expect(parseOfficialFile(fixtureBytes[item.statInfId], item).series).toHaveLength(22);
     const currentBasic = parseCtiCurrentHouseholdMonthly(fixtureBytes["000040499069"], {
       kind: "basic",
-      now: new Date("2026-10-16T00:00:00.000Z"),
+      now: fixtureNow(),
     });
     const currentBasicLatestLabel = currentBasic.observations.at(-1).label;
     const currentBasicLatestMonth = currentBasicLatestLabel
@@ -699,7 +700,7 @@ describe("CTI refresh adapter", () => {
       .replace("月", "")
       .replace(/-(\d)$/, "-0$1");
     expect(currentBasic.observations.length).toBeGreaterThan(100);
-    expect(currentBasicLatestLabel).toMatch(/^2026年[1-9]月$/);
+    expect(currentBasicLatestLabel).toMatch(/^2026年(?:[1-9]|1[0-2])月$/);
     expect(currentBasic.observations[0].values).toEqual([
       "95.1549",
       "23.3393",
@@ -728,7 +729,7 @@ describe("CTI refresh adapter", () => {
       fixtureBytes["000040499087"],
       {
         kind: "distributionAdjusted",
-        now: new Date("2026-10-16T00:00:00.000Z"),
+        now: fixtureNow(),
       },
     );
     expect(currentDistributionAdjusted.observations).toHaveLength(currentBasic.observations.length);
@@ -738,7 +739,7 @@ describe("CTI refresh adapter", () => {
       source,
       root,
       stageRoot,
-      now: () => new Date("2026-10-16T00:00:00.000Z"),
+      now: fixtureNow,
       fetchFile: async ({ url }) => {
         const id = new URL(url).searchParams.get("statInfId");
         requested.push(id);
@@ -949,7 +950,7 @@ describe("CTI refresh adapter", () => {
       source,
       root,
       stageRoot,
-      now: () => new Date("2026-10-16T00:00:00.000Z"),
+      now: fixtureNow,
       getDataCatalog: async (_query, contract) => {
         const baseTitle = {
           NAME: {
@@ -1022,7 +1023,7 @@ describe("CTI refresh adapter", () => {
         source,
         root,
         stageRoot: path.join(root, `stage-${hash(bytes["000040499069"]).slice(0, 8)}`),
-        now: () => new Date("2026-10-16T00:00:00.000Z"),
+        now: fixtureNow,
         catalogIdentityOverrides,
         fetchFile: async ({ url }) => ({
           bytes: bytes[new URL(url).searchParams.get("statInfId")],
@@ -1042,12 +1043,12 @@ describe("CTI refresh adapter", () => {
     expect(
       parseCtiCurrentHouseholdMonthly(repackaged["000040499069"], {
         kind: "basic",
-        now: new Date("2026-10-16T00:00:00.000Z"),
+        now: fixtureNow(),
       }).observations,
     ).toEqual(
       parseCtiCurrentHouseholdMonthly(fixtureBytes["000040499069"], {
         kind: "basic",
-        now: new Date("2026-10-16T00:00:00.000Z"),
+        now: fixtureNow(),
       }).observations,
     );
     const repacked = await run(repackaged);
@@ -1106,7 +1107,7 @@ describe("CTI refresh adapter", () => {
         source,
         root: targetRoot,
         stageRoot: path.join(targetRoot, "stage"),
-        now: () => new Date("2026-10-16T00:00:00.000Z"),
+        now: fixtureNow,
         fetchFile: async ({ url }) => ({
           bytes: fixtureBytes[new URL(url).searchParams.get("statInfId")],
         }),
@@ -1190,7 +1191,7 @@ describe("CTI refresh adapter", () => {
         source,
         root,
         stageRoot: path.join(root, "stage"),
-        now: () => new Date("2026-10-16T00:00:00.000Z"),
+        now: fixtureNow,
         fetchFile: async ({ url }) => ({
           bytes: fixtureBytes[new URL(url).searchParams.get("statInfId")],
         }),
@@ -1325,7 +1326,7 @@ describe("CTI refresh adapter", () => {
       root,
       stageRoot: path.join(root, "stage"),
       fetchFile,
-      now: () => new Date("2026-10-16T00:00:00Z"),
+      now: fixtureNow,
     });
     for (const id of [
       "000040499070",
@@ -1360,7 +1361,7 @@ describe("CTI refresh adapter", () => {
         root,
         stageRoot: path.join(root, "stage"),
         fetchFile,
-        now: () => new Date("2026-10-16T00:00:00Z"),
+        now: fixtureNow,
       }),
     ).rejects.toThrow(/periods are not continuous/);
   });
@@ -1371,7 +1372,7 @@ describe("CTI refresh adapter", () => {
     expect(() =>
       parseCtiCurrentHouseholdMonthly(bytes["000040499069"], {
         kind: "basic",
-        now: new Date("2026-10-16T00:00:00.000Z"),
+        now: fixtureNow(),
       }),
     ).toThrow(/coverage regressed/);
   });
