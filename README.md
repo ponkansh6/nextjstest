@@ -89,11 +89,22 @@ readinessだけを確認します。この確認ではrouteやbrowser interactio
 レビューしたハッシュを `scripts/data-refresh/runtime-validator.mjs` に反映します。
 
 `pnpm run deps:maintain` は専用の一時 clone で監査を行い、既存のmanifest範囲内で
-更新できる依存関係があれば `pnpm-lock.yaml` のみを変更します。更新前後の `pnpm audit`
-と `pnpm run security-check` を通した後、通常のpre-commit/pre-push hookを実行して
+更新できる依存関係があれば `pnpm-lock.yaml` のみを変更します。まず更新前の `pnpm audit` を実行し、
+更新がある場合は依存関係をインストールしてから、更新後のPlaywrightに対応するChromiumを用意します。
+依存更新が `ERR_PNPM_NO_MATCHING_VERSION` で失敗した場合に限り、一時キャッシュを使って一度だけ再試行します。
+再試行またはそれ以外のエラーで失敗した場合は停止します。
+続いて更新後の `pnpm audit` と `pnpm run security-check` を通し、通常のpre-commit/pre-push hookを実行して
 `origin/main` にpushします。更新候補がない場合はcommitせず終了します。
 作業用cloneと子プロセスの一時ファイルはリポジトリ内の一時ディレクトリに作成し、
 実行終了時に削除します。
+
+起動時に `$HOME/.local/bin` を PATH の先頭に追加してから Node.js と pnpm を確認します。
+`scripts/dependency-maintenance.sh --check` では一時 clone で検証し、commit・push は行いません。
+
+push 成功後は元の main を push したコミットまで fast-forward します。別ブランチ、履歴の分岐、
+Git 操作中、更新対象との競合があれば理由を記録して同期を見送ります。無関係の作業は保持し、
+lockfile 更新時にマニフェストの編集がなければ `pnpm install --frozen-lockfile` を実行します。
+lockfile のハッシュ変更はログで通知します。データ更新前に上記の手順で候補をレビューしてください。
 
 自動実行には、同梱のsystemd user timerをインストールします。初期設定は毎週月曜
 09:00（ローカル時刻）です。timerはこのリポジトリが `~/working/nextjstest` にある

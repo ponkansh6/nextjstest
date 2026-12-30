@@ -5910,17 +5910,29 @@ a new commit or push.
 
 ### Requirement: Run weekly dependency maintenance with verified lockfile changes
 
+The script SHALL prepend `$HOME/.local/bin` to PATH before checking required commands.
+With `--check`, it SHALL stop before committing or pushing any changes.
+
 The dependency maintenance timer SHALL run the maintenance script every Monday
 at 09:00 with persistent timer behavior. The script SHALL serialize runs with
 a shared Git-directory lock, stop when Git status cannot be read, and publish
-only a verified `pnpm-lock.yaml` change after audits, the security check, and
-normal Git hooks pass. If hooks introduce changes beyond the lockfile, the
-script SHALL stop after commit and before push.
+only a verified `pnpm-lock.yaml` change after installing Chromium for the
+updated Playwright dependency, passing audits and the security check, and
+passing normal Git hooks. If `pnpm update --no-save` fails with
+`ERR_PNPM_NO_MATCHING_VERSION`, the script SHALL retry that update once with a
+temporary pnpm metadata cache. It SHALL stop if that retry fails or if the
+update fails for another reason. If hooks introduce changes beyond the
+lockfile, the script SHALL stop after commit and before push.
 
 #### Scenario: Update compatible dependencies
 
 - **WHEN** weekly maintenance resolves stable direct dependencies from the registry
 - **THEN** it uses the declared caret ranges and leaves major upgrades for manual review. The dated TypeScript preview and vendored xlsx remain fixed.
+
+#### Scenario: Retry update after a missing package version
+
+- **WHEN** `pnpm update --no-save` fails with `ERR_PNPM_NO_MATCHING_VERSION`
+- **THEN** it retries once with a temporary pnpm metadata cache, and stops if the retry fails; failures with other error codes stop without retrying
 
 #### Scenario: Start weekly dependency maintenance
 
@@ -5937,10 +5949,34 @@ script SHALL stop after commit and before push.
 - **WHEN** dependency audits and the security check pass and the update changes only `pnpm-lock.yaml`
 - **THEN** the script commits and pushes that file through the normal pre-commit and pre-push hooks, after confirming the hooks introduced no other changes; if a hook introduces another change, it stops before push
 
+#### Scenario: Prepare Playwright for browser checks after dependency updates
+
+- **WHEN** dependency maintenance installs an updated dependency tree from the lockfile
+- **THEN** it installs Chromium through the resolved Playwright CLI before running the security check and pre-push browser checks
+
 #### Scenario: Finish when dependencies are current
 
 - **WHEN** dependency maintenance finds no lockfile update
 - **THEN** it exits without creating a commit or pushing
+
+### Requirement: Synchronize the checkout after a dependency push
+
+After a successful push from the temporary clone, maintenance SHALL fetch origin and fast-forward the original `main` checkout only to the pushed commit. A skipped sync or failed install SHALL be logged separately from the successful push.
+
+#### Scenario: Preserve local work
+
+- **WHEN** the checkout is on another branch, has diverged, has an ongoing Git operation, or has local changes overlapping incoming paths
+- **THEN** skip synchronization and log the reason
+
+#### Scenario: Apply a compatible update
+
+- **WHEN** the checkout can fast-forward and any staged or unstaged work is unrelated
+- **THEN** preserve that work and fast-forward without autostash. If the lockfile changes, run `pnpm install --frozen-lockfile` unless a package manifest has local edits.
+
+#### Scenario: Review the data refresh pin
+
+- **WHEN** only the lockfile hash differs from the pinned project files
+- **THEN** log the candidate for manual review without changing the trusted hashes. Stop before push on other mismatches or a failed inspection.
 
 ### Requirement: Require explicit approval for same-period actuals revisions
 

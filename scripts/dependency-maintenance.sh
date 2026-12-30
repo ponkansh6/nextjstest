@@ -3,6 +3,7 @@ set -Eeuo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 readonly PROJECT_ROOT
+source "$PROJECT_ROOT/scripts/lib/sync-local-checkout.sh"
 APPROVED_REMOTE='git@github.com:ponkansh6/nextjstest.git'
 readonly APPROVED_REMOTE
 BRANCH='main'
@@ -17,12 +18,12 @@ fail() {
   exit 1
 }
 
-for command_name in git flock timeout node; do
+[[ $# -eq 0 || ( $# -eq 1 && $1 == --check ) ]] || fail 'usage: dependency-maintenance.sh [--check]'
+export PATH="${HOME:?}/.local/bin:${PATH}"
+for command_name in git flock timeout node pnpm; do
   command -v "$command_name" >/dev/null || fail "$command_name is required"
 done
 
-export PATH="${HOME:?}/.local/bin:${PATH}"
-command -v pnpm >/dev/null || fail 'pnpm is required'
 export GIT_SSH_COMMAND='ssh -o BatchMode=yes -o ConnectTimeout=20'
 export GIT_TERMINAL_PROMPT=0
 export CI=true
@@ -103,7 +104,21 @@ assert_only_lockfile_modified() {
 run_audit before-upgrade
 
 log 'Updating dependencies within the existing manifest ranges'
-timeout 10m pnpm update --no-save
+if timeout 10m pnpm update --no-save 2>&1 | tee "$WORK_DIR/dependency-update.log"; then
+  :
+else
+  update_pipeline_statuses=("${PIPESTATUS[@]}")
+  if [[ "${update_pipeline_statuses[1]}" -ne 0 ]]; then
+    exit "${update_pipeline_statuses[1]}"
+  fi
+  update_exit_code="${update_pipeline_statuses[0]}"
+  if ! grep -q 'ERR_PNPM_NO_MATCHING_VERSION' "$WORK_DIR/dependency-update.log"; then
+    exit "$update_exit_code"
+  fi
+
+  log 'Retrying dependency update with fresh registry metadata'
+  XDG_CACHE_HOME="$WORK_DIR/cache" timeout 10m pnpm update --no-save
+fi
 
 git diff --check || fail 'dependency update produced whitespace errors'
 status="$(assert_only_lockfile_modified 'dependency update')" || fail 'could not verify dependency update output'
@@ -116,6 +131,8 @@ fi
 [[ -f pnpm-lock.yaml ]] || fail 'pnpm-lock.yaml is missing after update'
 log 'Installing and preparing the updated dependency tree'
 timeout 10m pnpm install --frozen-lockfile
+log 'Installing the Chromium browser required by Playwright'
+timeout 10m pnpm exec playwright install chromium
 HOOKS_PATH="$(git config --get core.hooksPath || true)"
 [[ "$HOOKS_PATH" == '.husky/_' ]] || fail 'Husky hooks are not configured in the clone'
 [[ -x .husky/_/pre-commit && -x .husky/_/pre-push ]] || fail 'Husky hook shims are unavailable'
@@ -127,6 +144,29 @@ log 'Running the repository security gate'
 pnpm run security-check
 
 assert_only_lockfile_modified 'security gate'
+
+# Pins require review. Report the candidate without granting trust to it.
+pin_status=0
+node --input-type=module - >"$WORK_DIR/pins" <<'NODE' || pin_status=$?
+try {
+  await import("./scripts/data-refresh/print-runtime-project-hashes.mjs");
+} catch (error) {
+  console.error(error);
+  process.exitCode = 2;
+}
+NODE
+if [[ $pin_status != 0 ]]; then
+  [[ $pin_status == 1 && "$(grep -c '^MISMATCH' "$WORK_DIR/pins")" == 1 ]] &&
+    grep -q $'^MISMATCH\tpnpm-lock.yaml\t' "$WORK_DIR/pins" ||
+    fail 'unexpected data-refresh pin mismatch or incomplete check'
+  log 'Manual review required before data refresh: update the lockfile pin in runtime-validator.mjs'
+  grep '^MISMATCH' "$WORK_DIR/pins"
+fi
+
+if [[ ${1:-} == --check ]]; then
+  log 'Dependency checks passed without committing or pushing'
+  exit 0
+fi
 
 git add -- pnpm-lock.yaml
 staged_files="$(git diff --cached --name-only)" || fail 'could not inspect staged files'
@@ -148,5 +188,7 @@ log 'Pushing through the repository pre-push checks'
 if [[ -f "$PROJECT_ROOT/.env.local" ]]; then
   ln -s "$PROJECT_ROOT/.env.local" .env.local
 fi
+PUSHED_SHA="$(git rev-parse HEAD)"
 git push origin "HEAD:refs/heads/$BRANCH"
 log "Dependency update passed repository hooks and was pushed to origin/$BRANCH"
+sync_local_checkout "$PROJECT_ROOT" "$PUSHED_SHA" || log 'Remote push succeeded, but local post-push steps did not complete'
