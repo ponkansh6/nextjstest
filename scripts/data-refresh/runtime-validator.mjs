@@ -504,7 +504,7 @@ export const PINNED_RUNTIME_INPUTS = Object.freeze({
 // and candidate SHA-256 for this exact list. Review candidates and update this map manually.
 export const PINNED_PROJECT_FILES = Object.freeze({
   "package.json": "58b27544f76dd6a70ec9d32eca864e70cf139cadc1ff862b97a959976a878229",
-  "pnpm-lock.yaml": "8a954ce0b5e19b92992d871f647249808fba6b28fcb49245ad62d2cad24a46d7",
+  "pnpm-lock.yaml": "65a1c57445f125f871311f6eebe51dd3bb2f8554a487bde0a149423ba64e0c72",
   // Catalog-driven actual-table refresh implementation and its registry/execution contract.
   "scripts/data-refresh/adapters/monthly-labor-actuals.mjs":
     "c1eecdce96bd5cbf9a4243a166ca5bf3e0a3175214a5fdbe1ec828ef1a528379",
