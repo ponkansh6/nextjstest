@@ -21,16 +21,16 @@
   "baselineDefinition": "not-applicable",
   "lastFetchedSource": {
     "sourceUrl": "https://www.e-stat.go.jp/stat-search/file-download?fileKind=0&statInfId=000031831366",
-    "sha256": "520fcb5383ca9603a4762d5fed70932fed40a9c04687e555f4b4b30610f2249d",
-    "fileSizeBytes": 162504,
+    "sha256": "8ab38b1e7ff68f42c59c0c723721686c44a1bd0a806d5528d244a3200f89bddd",
+    "fileSizeBytes": 162538,
     "contentType": "application/octet-stream",
-    "retrievedAt": "2026-12-09T04:57:04.399Z"
+    "retrievedAt": "2027-01-02T12:14:09.315Z"
   },
-  "resultSha256": "a6611466e1e3c765e08ea9656c56d77bf53a237140f7e20155a9417c95c5524a",
+  "resultSha256": "447937140b48de4186869fe87bd8cf70d52f7596e2a81778fa1e1bd0b6f6b0f6",
   "period": {
     "start": "2004-01",
-    "end": "2026-10",
-    "monthlyRows": 274
+    "end": "2026-11",
+    "monthlyRows": 275
   },
   "baselineEvidence": {
     "sha256": "6a52583bc331d50d5cfb314b7ce7b5c6c0e6162861cd9f7eec7efb45207cc6d0",
@@ -40,12 +40,12 @@
     }
   },
   "revisionAudit": {
-    "comparedObservationCount": 273,
+    "comparedObservationCount": 274,
     "changedObservationCount": 0,
     "changedSample": [],
-    "previousSha256": "57e67acaa3bc795f6fbeb4e534d9802a4654afce841f539d610983f3c84e54e7",
-    "currentSha256": "520fcb5383ca9603a4762d5fed70932fed40a9c04687e555f4b4b30610f2249d",
-    "previousRetrievedAt": "2026-11-08T15:26:57.527Z",
-    "retrievedAt": "2026-12-09T04:57:04.399Z"
+    "previousSha256": "520fcb5383ca9603a4762d5fed70932fed40a9c04687e555f4b4b30610f2249d",
+    "currentSha256": "8ab38b1e7ff68f42c59c0c723721686c44a1bd0a806d5528d244a3200f89bddd",
+    "previousRetrievedAt": "2026-12-09T04:57:04.399Z",
+    "retrievedAt": "2027-01-02T12:14:09.315Z"
   }
 }
